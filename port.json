@@ -1,0 +1,13 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md).",
+  "name": "growcube",
+  "title": "GROW CUBE",
+  "description": "GROW CUBE for Nintendo 3DS",
+  "author": "eyezmaze / FlashPorter",
+  "original_repo": "eyezmaze",
+  "asset_root": "original_swf/scripts",
+  "timeline": "original/grow_cube_v2.swf",
+  "3ds": {
+    "touch": {"click_on_release": ["*"]}
+  }
+}

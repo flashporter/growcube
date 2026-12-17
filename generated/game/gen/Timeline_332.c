@@ -1,0 +1,110 @@
+/* grow_cube_v2_fla/Timeline_332.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT Timeline_332_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
+	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+static const As3GcRef Timeline_332_gcRefs[] = {
+	{(uint16_t)offsetof(Timeline_332, _dyn), 0},
+	{(uint16_t)offsetof(Timeline_332, _listeners), 1},
+	{(uint16_t)offsetof(Timeline_332, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Timeline_332, name), 0},
+	{(uint16_t)offsetof(Timeline_332, _mask), 0},
+	{(uint16_t)offsetof(Timeline_332, _maskOwner), 0},
+	{(uint16_t)offsetof(Timeline_332, _parent), 0},
+	{(uint16_t)offsetof(Timeline_332, loadedBy), 0},
+	{(uint16_t)offsetof(Timeline_332, blendMode), 0},
+	{(uint16_t)offsetof(Timeline_332, filters), 0},
+	{(uint16_t)offsetof(Timeline_332, scrollRect), 0},
+	{(uint16_t)offsetof(Timeline_332, opaqueBackground), 1},
+	{(uint16_t)offsetof(Timeline_332, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Timeline_332, scale9Grid), 0},
+	{(uint16_t)offsetof(Timeline_332, _clipBd), 0},
+	{(uint16_t)offsetof(Timeline_332, _cacheBd), 0},
+	{(uint16_t)offsetof(Timeline_332, _ct), 0},
+	{(uint16_t)offsetof(Timeline_332, focusRect), 1},
+	{(uint16_t)offsetof(Timeline_332, contextMenu), 1},
+	{(uint16_t)offsetof(Timeline_332, _children), 0},
+	{(uint16_t)offsetof(Timeline_332, hitArea), 0},
+	{(uint16_t)offsetof(Timeline_332, soundTransform), 1},
+	{(uint16_t)offsetof(Timeline_332, _graphics), 0},
+	{(uint16_t)offsetof(Timeline_332, _swfShow), 1},
+	{(uint16_t)offsetof(Timeline_332, _swfDraw), 1},
+	{(uint16_t)offsetof(Timeline_332, _labelNames), 0},
+	{(uint16_t)offsetof(Timeline_332, _labelFrames), 0},
+	{(uint16_t)offsetof(Timeline_332, _scripts), 1},
+	{(uint16_t)offsetof(Timeline_332, currentScene), 1},
+	{(uint16_t)offsetof(Timeline_332, scenes), 0},
+};
+const As3Class Timeline_332_class = {
+	"Timeline_332", &MovieClip_class, (void *(*)(void))Timeline_332_new,
+	.gvt = &Timeline_332_gvt,
+	.gcRefs = Timeline_332_gcRefs,
+	.gcRefCount = 30,
+};
+
+Timeline_332 *Timeline_332_new(void)
+{
+	if (!Timeline_332_inited)
+		Timeline_332_static_init();
+	Timeline_332 *self = as3_alloc_class_obj(sizeof *self);
+	self->klass = &Timeline_332_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	MovieClip_fields((MovieClip *)self);
+	Timeline_332_ctor(self);
+	return self;
+}
+
+void Timeline_332_ctor(Timeline_332 *self)
+{
+	SUPER(MovieClip_ctor((MovieClip *)self));
+	MovieClip_addFrameScript((MovieClip *)self, LIST(any_num(11), any_fn(self, (void *)Timeline_332_frame12)));
+	/* embedded movie _assets/assets.swf: an empty MovieClip on the console */
+}
+
+Any Timeline_332_frame12(Timeline_332 *self)
+{
+	AS3_SELF(self);
+	MovieClip_stop((MovieClip *)self);
+	return ANY_UNDEF;
+}
+
+bool Timeline_332_inited;
+void Timeline_332_static_init(void)
+{
+	if (Timeline_332_inited)
+		return;
+	Timeline_332_inited = true;
+	MovieClip_static_init();
+}

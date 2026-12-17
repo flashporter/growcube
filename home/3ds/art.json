@@ -1,0 +1,27 @@
+{
+ "frame": "#2a8fd0",
+ "icon": [
+  {
+   "fill": "#ffffff"
+  },
+  {
+   "pic": "home/3ds/cube.png",
+   "at": [
+    24,
+    24
+   ]
+  }
+ ],
+ "banner": [
+  {
+   "fill": "#66ccff"
+  },
+  {
+   "pic": "home/3ds/banner_cube.png",
+   "at": [
+    128,
+    64
+   ]
+  }
+ ]
+}

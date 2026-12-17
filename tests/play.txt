@@ -1,0 +1,32 @@
+# GROW CUBE: the lower screen has the ten things in two rows and below them again, fast, sound (port/common/PortHooks.c).
+# The things in the order that wins, then sound off and on, then again and one more thing.
+# port.json "touch": click_on_release, so a touch is a click when the stylus lifts.
+random 12345
+60 touch 224 117
+66 touch up
+110 touch 96 43
+116 touch up
+160 touch 288 43
+166 touch up
+210 touch 32 117
+216 touch up
+260 touch 288 117
+266 touch up
+310 touch 96 117
+316 touch up
+360 touch 224 43
+366 touch up
+410 touch 32 43
+416 touch up
+460 touch 160 117
+466 touch up
+510 touch 160 43
+516 touch up
+560 touch 267 200
+566 touch up
+610 touch 267 200
+616 touch up
+660 touch 53 200
+666 touch up
+710 touch 224 117
+716 touch up

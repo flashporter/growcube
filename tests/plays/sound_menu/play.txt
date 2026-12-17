@@ -1,0 +1,24 @@
+# The sound button's menu on the lower screen: effects and music off, the menu closed and opened again, both on.
+# Opened with one of them off, the game's own frame script fails in Flash too (frame 1 goes to frame 7, then asks for frame 1's
+# button); it ended the game on 2026-12-17.
+# expect-uncaught Error #1009
+random 1
+60 touch 267 200
+63 touch up
+90 touch 283 115
+93 touch up
+120 touch 283 28
+123 touch up
+150 touch 267 200
+153 touch up
+180 touch 267 200
+183 touch up
+210 touch 283 115
+213 touch up
+240 touch 283 28
+243 touch up
+270 touch 267 200
+273 touch up
+300 touch 224 117
+303 touch up
+400 btn L up
