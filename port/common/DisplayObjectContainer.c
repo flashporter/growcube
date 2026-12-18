@@ -13,7 +13,7 @@ static bool not_above(const MainTimeline *root, DisplayObject *c)
 		(as3_is(c, &SwfShape_class) && DisplayObject_get_width(c) > 1000);
 }
 
-/* as2c-base: acaa854881e9 */
+/* as2c-base: 97596e6fbfef */
 void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t from, int32_t to)
 {
 	int32_t depth = 0;

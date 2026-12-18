@@ -2,7 +2,7 @@
 #include "growcube_port.h"
 
 /* MovieClip.renderTree: true when the clip has drawn its children (some as pictures) */
-/* as2c-base: 19585b5ba256 */
+/* as2c-base: e1ebd3b6f585 */
 bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
 	int32_t n = 0;
