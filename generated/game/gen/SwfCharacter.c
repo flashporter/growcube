@@ -6,6 +6,9 @@ int32_t SwfCharacter_TIMELINE = 2;
 int32_t SwfCharacter_BUTTON = 3;
 int32_t SwfCharacter_EDITTEXT = 4;
 int32_t SwfCharacter_TILED = 5;
+int32_t SwfCharacter_FORM_SHAPE = 0;
+int32_t SwfCharacter_FORM_TEXT = 1;
+int32_t SwfCharacter_FORM_MORPH = 2;
 As3List *SwfCharacter_pages;
 As3List *SwfCharacter_owners;
 As3List *SwfCharacter_indices;
@@ -60,7 +63,7 @@ void SwfCharacter_evict(void)
 	SwfCharacter *old = NULL;
 	BitmapData *page = NULL;
 	slot = (-1);
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, SwfCharacter_pages)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, SwfCharacter_pages))); i++) {
 		if (!any_is_null(List_get(SwfCharacter_pages, i)) && (((slot < 0) || (any_to_num(List_get(SwfCharacter_ages, i)) < any_to_num(List_get(SwfCharacter_ages, slot)))))) {
 			slot = i;
 		}
@@ -88,10 +91,10 @@ BitmapData *SwfCharacter_tile(SwfCharacter *self, int32_t index_)
 		/* Narrow edge tiles should only cost their decoded size. */
 		page = NativePicture_load(AS3_CAT("_swf/", as3_num_str(self->id), "_", as3_num_str(index_)));
 		cost = AS3_INT(((Number)page->width * page->height));
-		while ((SwfCharacter_pixels > 0) && (((((int64_t)SwfCharacter_pixels + cost) > 3145728) || ((((int64_t)(AS3_NN(As3List *, SwfCharacter_free)->length) == (int64_t)0) && ((int64_t)(AS3_NN(As3List *, SwfCharacter_pages)->length) >= (int64_t)128)))))) {
+		while ((SwfCharacter_pixels > 0) && (((((int64_t)SwfCharacter_pixels + cost) > 3145728) || ((((int64_t)(List_length(AS3_NN(As3List *, SwfCharacter_free))) == (int64_t)0) && ((int64_t)(List_length(AS3_NN(As3List *, SwfCharacter_pages))) >= (int64_t)128)))))) {
 			SwfCharacter_evict();
 		}
-		slot = AS3_INT((((int64_t)(AS3_NN(As3List *, SwfCharacter_free)->length) > (int64_t)0) ? AS3_INT(any_to_num(List_pop(AS3_NN(As3List *, SwfCharacter_free)))) : (Number)(AS3_NN(As3List *, SwfCharacter_pages)->length)));
+		slot = AS3_INT((((int64_t)(List_length(AS3_NN(As3List *, SwfCharacter_free))) > (int64_t)0) ? AS3_INT(any_to_num(List_pop(AS3_NN(As3List *, SwfCharacter_free)))) : (Number)(List_length(AS3_NN(As3List *, SwfCharacter_pages)))));
 		List_set(SwfCharacter_pages, slot, any_obj(page));
 		SwfCharacter_pixels += cost;
 		List_set(SwfCharacter_owners, slot, any_obj(self));
@@ -127,7 +130,7 @@ bool SwfCharacter_tileHit(SwfCharacter *self, int32_t index_, int32_t px, int32_
 	if (slot < 0) {
 		slot = SwfCharacter_nextMask;
 		SwfCharacter_nextMask = ((int32_t)(uint32_t)((((int64_t)SwfCharacter_nextMask + 1))) & 63);
-		if ((int64_t)slot < (int64_t)(AS3_NN(As3List *, SwfCharacter_masks)->length)) {
+		if ((int64_t)slot < (int64_t)(List_length(AS3_NN(As3List *, SwfCharacter_masks)))) {
 			old = AS3_ITEM_TO(SwfCharacter *, List_get(SwfCharacter_maskOwners, slot), List_getObj(SwfCharacter_maskOwners, slot), &SwfCharacter_class);
 			dyn_index_set_in(&SwfCharacter_class, any_obj(AS3_NN(SwfCharacter *, old)->maskSlots), List_get(SwfCharacter_maskIndices, slot), any_num(0));
 		}
@@ -176,14 +179,14 @@ bool SwfCharacter_plain(SwfCharacter *self)
 	if ((self->kind == SwfCharacter_PICTURE) || (self->kind == SwfCharacter_TILED)) {
 		return true;
 	}
-	if (((((self->kind != SwfCharacter_TIMELINE) || self->linked) || self->clips) || ((int64_t)(AS3_NN(As3List *, self->frames)->length) != (int64_t)1)) || (((self->sounds != NULL) && !any_is_null(List_get(self->sounds, 0))))) {
+	if (((((self->kind != SwfCharacter_TIMELINE) || self->linked) || self->clips) || ((int64_t)(List_length(AS3_NN(As3List *, self->frames))) != (int64_t)1)) || (((self->sounds != NULL) && !any_is_null(List_get(self->sounds, 0))))) {
 		return false;
 	}
 	places = ((As3List *)List_getObj(self->frames, 0));
-	if ((int64_t)(AS3_NN(As3List *, places)->length) >= (int64_t)8) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, places))) >= (int64_t)8) {
 		return false;
 	}
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, places)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, places))); i++) {
 		e = AS3_ITEM_TO(SwfPlace *, List_get(places, i), List_getObj(places, i), &SwfPlace_class);
 		c = ((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_character(AS3_NN(SwfPlace *, e)->id));
 		if (((AS3_NN(SwfPlace *, e)->name != NULL) || (c == NULL)) || !(SwfCharacter_comesBack((SwfCharacter *)c))) {
@@ -212,6 +215,7 @@ void SwfCharacter_fields(SwfCharacter *self)
 	self->x = 0;
 	self->y = 0;
 	self->scale = 1;
+	self->form = SwfCharacter_FORM_SHAPE;
 	self->width = 0;
 	self->height = 0;
 	self->linked = false;

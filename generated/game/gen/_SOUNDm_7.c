@@ -47,6 +47,7 @@ static const As3GcRef _SOUNDm_7_gcRefs[] = {
 	{(uint16_t)offsetof(_SOUNDm_7, accessibilityProperties), 1},
 	{(uint16_t)offsetof(_SOUNDm_7, scale9Grid), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, _clipBd), 0},
+	{(uint16_t)offsetof(_SOUNDm_7, _filterBd), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, _cacheBd), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, _ct), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class _SOUNDm_7_class = {
 	"_SOUNDm_7", &MovieClip_class, (void *(*)(void))_SOUNDm_7_new,
 	.gvt = &_SOUNDm_7_gvt,
 	.gcRefs = _SOUNDm_7_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 };
 
 _SOUNDm_7 *_SOUNDm_7_new(void)

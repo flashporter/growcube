@@ -5,6 +5,7 @@ const As3Class *const As3_classTable[] = {
 	&ArgumentError_class,
 	&BGMm_37_class,
 	&Bitmap_class,
+	&BitmapFilter_class,
 	&Context3D_class,
 	&Context3DBlendFactor_class,
 	&Context3DProgramType_class,
@@ -26,6 +27,7 @@ const As3Class *const As3_classTable[] = {
 	&GraphicsPathCommand_class,
 	&GraphicsSolidFill_class,
 	&GraphicsStroke_class,
+	&GraphicsTrianglePath_class,
 	&IOError_class,
 	&IOErrorEvent_class,
 	&IndexBuffer3D_class,
@@ -41,6 +43,7 @@ const As3Class *const As3_classTable[] = {
 	&MEDAL_UP_class,
 	&MainTimeline_class,
 	&Matrix3D_class,
+	&MorphShape_class,
 	&MouseEvent_class,
 	&MovieClip_class,
 	&PerspectiveProjection_class,
@@ -68,6 +71,7 @@ const As3Class *const As3_classTable[] = {
 	&Stage3D_class,
 	&StageQuality_class,
 	&StageScaleMode_class,
+	&StaticText_class,
 	&SwfCharacter_class,
 	&SwfChunk_class,
 	&SwfClip_class,
@@ -331,6 +335,8 @@ static const As3StaticInfo statics[] = {
 	{"DisplayObject.clipsDrawn", &DisplayObject_clipsDrawn, sizeof(DisplayObject_clipsDrawn)},
 	{"DisplayObject.CLIP_STILL", &DisplayObject_CLIP_STILL, sizeof(DisplayObject_CLIP_STILL)},
 	{"DisplayObject.CLIP_GPU_MIN", &DisplayObject_CLIP_GPU_MIN, sizeof(DisplayObject_CLIP_GPU_MIN)},
+	{"DisplayObject.FILTER_MAX_PIXELS", &DisplayObject_FILTER_MAX_PIXELS, sizeof(DisplayObject_FILTER_MAX_PIXELS)},
+	{"DisplayObject._ignoreSelfFilter", &DisplayObject__ignoreSelfFilter, sizeof(DisplayObject__ignoreSelfFilter)},
 	{"DisplayObject.layerTarget", &DisplayObject_layerTarget, sizeof(DisplayObject_layerTarget)},
 	{"DisplayObject.layerPool", &DisplayObject_layerPool, sizeof(DisplayObject_layerPool)},
 	{"DisplayObject.layerUsed", &DisplayObject_layerUsed, sizeof(DisplayObject_layerUsed)},
@@ -407,6 +413,7 @@ static const As3StaticInfo statics[] = {
 	{"MEDAL_TOBIDASHI.<inited>", &MEDAL_TOBIDASHI_inited, sizeof(MEDAL_TOBIDASHI_inited)},
 	{"MEDAL_UP.<inited>", &MEDAL_UP_inited, sizeof(MEDAL_UP_inited)},
 	{"MainTimeline.<inited>", &MainTimeline_inited, sizeof(MainTimeline_inited)},
+	{"MorphShape.<inited>", &MorphShape_inited, sizeof(MorphShape_inited)},
 	{"MouseEvent.CLICK", &MouseEvent_CLICK, sizeof(MouseEvent_CLICK)},
 	{"MouseEvent.DOUBLE_CLICK", &MouseEvent_DOUBLE_CLICK, sizeof(MouseEvent_DOUBLE_CLICK)},
 	{"MouseEvent.MOUSE_DOWN", &MouseEvent_MOUSE_DOWN, sizeof(MouseEvent_MOUSE_DOWN)},
@@ -436,6 +443,7 @@ static const As3StaticInfo statics[] = {
 	{"Sound.<inited>", &Sound_inited, sizeof(Sound_inited)},
 	{"Sound.SAMPLED_MAX", &Sound_SAMPLED_MAX, sizeof(Sound_SAMPLED_MAX)},
 	{"Sound.extracted", &Sound_extracted, sizeof(Sound_extracted)},
+	{"Sound.lastExtracted", &Sound_lastExtracted, sizeof(Sound_lastExtracted)},
 	{"SoundChannel.<inited>", &SoundChannel_inited, sizeof(SoundChannel_inited)},
 	{"SoundChannel._live", &SoundChannel__live, sizeof(SoundChannel__live)},
 	{"SoundMixer.<inited>", &SoundMixer_inited, sizeof(SoundMixer_inited)},
@@ -465,12 +473,16 @@ static const As3StaticInfo statics[] = {
 	{"StageScaleMode.NO_BORDER", &StageScaleMode_NO_BORDER, sizeof(StageScaleMode_NO_BORDER)},
 	{"StageScaleMode.NO_SCALE", &StageScaleMode_NO_SCALE, sizeof(StageScaleMode_NO_SCALE)},
 	{"StageScaleMode.SHOW_ALL", &StageScaleMode_SHOW_ALL, sizeof(StageScaleMode_SHOW_ALL)},
+	{"StaticText.<inited>", &StaticText_inited, sizeof(StaticText_inited)},
 	{"SwfCharacter.<inited>", &SwfCharacter_inited, sizeof(SwfCharacter_inited)},
 	{"SwfCharacter.PICTURE", &SwfCharacter_PICTURE, sizeof(SwfCharacter_PICTURE)},
 	{"SwfCharacter.TIMELINE", &SwfCharacter_TIMELINE, sizeof(SwfCharacter_TIMELINE)},
 	{"SwfCharacter.BUTTON", &SwfCharacter_BUTTON, sizeof(SwfCharacter_BUTTON)},
 	{"SwfCharacter.EDITTEXT", &SwfCharacter_EDITTEXT, sizeof(SwfCharacter_EDITTEXT)},
 	{"SwfCharacter.TILED", &SwfCharacter_TILED, sizeof(SwfCharacter_TILED)},
+	{"SwfCharacter.FORM_SHAPE", &SwfCharacter_FORM_SHAPE, sizeof(SwfCharacter_FORM_SHAPE)},
+	{"SwfCharacter.FORM_TEXT", &SwfCharacter_FORM_TEXT, sizeof(SwfCharacter_FORM_TEXT)},
+	{"SwfCharacter.FORM_MORPH", &SwfCharacter_FORM_MORPH, sizeof(SwfCharacter_FORM_MORPH)},
 	{"SwfCharacter.pages", &SwfCharacter_pages, sizeof(SwfCharacter_pages)},
 	{"SwfCharacter.owners", &SwfCharacter_owners, sizeof(SwfCharacter_owners)},
 	{"SwfCharacter.indices", &SwfCharacter_indices, sizeof(SwfCharacter_indices)},
@@ -656,7 +668,7 @@ static const As3StaticInfo statics[] = {
 
 /* static initialisers of every class (AS3 runs them when a class is first used) */
 extern const As3ClassInfo As3_reflect[]; /* reflect.c */
-void Game_static_init(void)
+void As3_gameTablesInit(void)
 {
 	As3_reflectTable = As3_reflect;
 	As3_staticTable = statics;

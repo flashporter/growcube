@@ -47,6 +47,7 @@ static const As3GcRef LEVELUP_79_gcRefs[] = {
 	{(uint16_t)offsetof(LEVELUP_79, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LEVELUP_79, scale9Grid), 0},
 	{(uint16_t)offsetof(LEVELUP_79, _clipBd), 0},
+	{(uint16_t)offsetof(LEVELUP_79, _filterBd), 0},
 	{(uint16_t)offsetof(LEVELUP_79, _cacheBd), 0},
 	{(uint16_t)offsetof(LEVELUP_79, _ct), 0},
 	{(uint16_t)offsetof(LEVELUP_79, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class LEVELUP_79_class = {
 	"LEVELUP_79", &MovieClip_class, (void *(*)(void))LEVELUP_79_new,
 	.gvt = &LEVELUP_79_gvt,
 	.gcRefs = LEVELUP_79_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 };
 
 LEVELUP_79 *LEVELUP_79_new(void)

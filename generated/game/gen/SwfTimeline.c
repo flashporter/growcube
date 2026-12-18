@@ -89,7 +89,7 @@ SwfCharacter *SwfTimeline_character(int32_t id)
 	if (SwfTimeline__characters == NULL) {
 		SwfTimeline_load();
 	}
-	c = AS3_ANY_TO(SwfCharacter *, (((id >= 0) && ((int64_t)id < (int64_t)(AS3_NN(As3List *, SwfTimeline__characters)->length))) ? List_get(SwfTimeline__characters, id) : any_obj(NULL)), &SwfCharacter_class);
+	c = AS3_ANY_TO(SwfCharacter *, (((id >= 0) && ((int64_t)id < (int64_t)(List_length(AS3_NN(As3List *, SwfTimeline__characters))))) ? List_get(SwfTimeline__characters, id) : any_obj(NULL)), &SwfCharacter_class);
 	if ((c != NULL) && ((int64_t)(AS3_NN(SwfCharacter *, c)->offset) != (int64_t)0)) {
 		AS3_NN(As3Bytes *, SwfTimeline__source)->position = AS3_NN(SwfCharacter *, c)->offset;
 		SwfTimeline_read(SwfTimeline__source, c);
@@ -111,6 +111,12 @@ DisplayObject *SwfTimeline_create(int32_t id)
 	if ((c == NULL) || (AS3_NN(SwfCharacter *, c)->kind == 0)) {
 		/* unsupported character, no timeline data */
 		return NULL;
+	}
+	if ((AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_PICTURE) && (AS3_NN(SwfCharacter *, c)->form == SwfCharacter_FORM_TEXT)) {
+		return (DisplayObject *)StaticText_new(c);
+	}
+	if ((AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_PICTURE) && (AS3_NN(SwfCharacter *, c)->form == SwfCharacter_FORM_MORPH)) {
+		return (DisplayObject *)MorphShape_new(c);
 	}
 	if ((AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_PICTURE) || (AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_TILED)) {
 		return (DisplayObject *)SwfShape_new(c);
@@ -139,11 +145,11 @@ DisplayObject *SwfTimeline_state(As3List *places)
 	int32_t i = 0;
 	SwfPlace *e = NULL;
 	DisplayObject *o = NULL;
-	if ((int64_t)(AS3_NN(As3List *, places)->length) == (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, places))) == (int64_t)0) {
 		return NULL;
 	}
 	s = Sprite_new();
-	for (i = 0; (int64_t)i < (int64_t)(AS3_NN(As3List *, places)->length); i++) {
+	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, places))); i++) {
 		e = AS3_ITEM_TO(SwfPlace *, List_get(places, i), List_getObj(places, i), &SwfPlace_class);
 		o = SwfTimeline_create(AS3_NN(SwfPlace *, e)->id);
 		if (o == NULL) {
@@ -264,6 +270,9 @@ void SwfTimeline_load(void)
 	Number _t2;
 	SwfCharacter *_t3;
 	Number _t4;
+	SwfCharacter *_t5;
+	Number _t6;
+	SwfCharacter *_t7;
 	SwfTimeline__characters = List_new();
 	data = NativeFile_readBytes("_swf/timeline.bin");
 	if (((data == NULL) || !as3_streq(As3Bytes_readUTFBytes(data, 4), "SWTL")) || ((int64_t)(As3Bytes_readUnsignedByte(data)) != (int64_t)2)) {
@@ -288,9 +297,15 @@ void SwfTimeline_load(void)
 			AS3_NN(SwfCharacter *, c)->offset = AS3_NN(As3Bytes *, data)->position;
 		} else {
 			SwfTimeline_read(data, c);
+			if ((AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_PICTURE) && (AS3_NN(As3Bytes *, data)->position < end)) {
+				_t5 = c, (_t6 = As3Bytes_readUnsignedByte(data), AS3_NN(SwfCharacter *, _t5)->form = AS3_INT(_t6), _t6);
+				if (AS3_NN(SwfCharacter *, c)->form == SwfCharacter_FORM_TEXT) {
+					_t7 = c, AS3_STORE_FIELD(const char *, AS3_NN(SwfCharacter *, _t7), AS3_NN(SwfCharacter *, _t7)->text, As3Bytes_readUTF(data));
+				}
+			}
 		}
 		AS3_NN(As3Bytes *, data)->position = end;
-		while ((int64_t)(AS3_NN(As3List *, SwfTimeline__characters)->length) <= (int64_t)(AS3_NN(SwfCharacter *, c)->id)) {
+		while ((int64_t)(List_length(AS3_NN(As3List *, SwfTimeline__characters))) <= (int64_t)(AS3_NN(SwfCharacter *, c)->id)) {
 			List_push(AS3_NN(As3List *, SwfTimeline__characters), any_obj(NULL));
 		}
 		List_set(SwfTimeline__characters, AS3_NN(SwfCharacter *, c)->id, any_obj(c));
@@ -367,7 +382,7 @@ void SwfTimeline_read(As3Bytes *data, SwfCharacter *c)
 		for (i = 0; i < n; i++) {
 			changed = SwfTimeline_places(data);
 			List_push(AS3_NN(As3List *, AS3_NN(SwfCharacter *, c)->frames), any_obj(changed));
-			for (j = 0; (int64_t)j < (int64_t)(AS3_NN(As3List *, changed)->length); j++) {
+			for (j = 0; (int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, changed))); j++) {
 				if (AS3_NN(SwfPlace *, (AS3_AS(any_to_inst(List_get(changed, j)), SwfPlace)))->clipDepth > 0) {
 					AS3_NN(SwfCharacter *, c)->clips = true;
 				}

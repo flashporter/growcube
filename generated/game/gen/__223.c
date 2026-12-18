@@ -81,6 +81,7 @@ static const As3GcRef __223_gcRefs[] = {
 	{(uint16_t)offsetof(__223, accessibilityProperties), 1},
 	{(uint16_t)offsetof(__223, scale9Grid), 0},
 	{(uint16_t)offsetof(__223, _clipBd), 0},
+	{(uint16_t)offsetof(__223, _filterBd), 0},
 	{(uint16_t)offsetof(__223, _cacheBd), 0},
 	{(uint16_t)offsetof(__223, _ct), 0},
 	{(uint16_t)offsetof(__223, focusRect), 1},
@@ -107,7 +108,7 @@ const As3Class __223_class = {
 	"__223", &MovieClip_class, (void *(*)(void))__223_new,
 	.gvt = &__223_gvt,
 	.gcRefs = __223_gcRefs,
-	.gcRefCount = 36,
+	.gcRefCount = 37,
 };
 
 __223 *__223_new(void)

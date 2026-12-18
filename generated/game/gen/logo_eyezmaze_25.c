@@ -47,6 +47,7 @@ static const As3GcRef logo_eyezmaze_25_gcRefs[] = {
 	{(uint16_t)offsetof(logo_eyezmaze_25, accessibilityProperties), 1},
 	{(uint16_t)offsetof(logo_eyezmaze_25, scale9Grid), 0},
 	{(uint16_t)offsetof(logo_eyezmaze_25, _clipBd), 0},
+	{(uint16_t)offsetof(logo_eyezmaze_25, _filterBd), 0},
 	{(uint16_t)offsetof(logo_eyezmaze_25, _cacheBd), 0},
 	{(uint16_t)offsetof(logo_eyezmaze_25, _ct), 0},
 	{(uint16_t)offsetof(logo_eyezmaze_25, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class logo_eyezmaze_25_class = {
 	"logo_eyezmaze_25", &MovieClip_class, (void *(*)(void))logo_eyezmaze_25_new,
 	.gvt = &logo_eyezmaze_25_gvt,
 	.gcRefs = logo_eyezmaze_25_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 };
 
 logo_eyezmaze_25 *logo_eyezmaze_25_new(void)

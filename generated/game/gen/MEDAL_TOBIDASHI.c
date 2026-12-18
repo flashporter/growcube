@@ -54,6 +54,7 @@ static const As3GcRef MEDAL_TOBIDASHI_gcRefs[] = {
 	{(uint16_t)offsetof(MEDAL_TOBIDASHI, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MEDAL_TOBIDASHI, scale9Grid), 0},
 	{(uint16_t)offsetof(MEDAL_TOBIDASHI, _clipBd), 0},
+	{(uint16_t)offsetof(MEDAL_TOBIDASHI, _filterBd), 0},
 	{(uint16_t)offsetof(MEDAL_TOBIDASHI, _cacheBd), 0},
 	{(uint16_t)offsetof(MEDAL_TOBIDASHI, _ct), 0},
 	{(uint16_t)offsetof(MEDAL_TOBIDASHI, focusRect), 1},
@@ -84,7 +85,7 @@ const As3Class MEDAL_TOBIDASHI_class = {
 	"MEDAL_TOBIDASHI", &MovieClip_class, (void *(*)(void))MEDAL_TOBIDASHI_new,
 	.gvt = &MEDAL_TOBIDASHI_gvt,
 	.gcRefs = MEDAL_TOBIDASHI_gcRefs,
-	.gcRefCount = 40,
+	.gcRefCount = 41,
 };
 
 MEDAL_TOBIDASHI *MEDAL_TOBIDASHI_new(void)

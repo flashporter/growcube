@@ -46,6 +46,7 @@ static const As3GcRef SwfShape_gcRefs[] = {
 	{(uint16_t)offsetof(SwfShape, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SwfShape, scale9Grid), 0},
 	{(uint16_t)offsetof(SwfShape, _clipBd), 0},
+	{(uint16_t)offsetof(SwfShape, _filterBd), 0},
 	{(uint16_t)offsetof(SwfShape, _cacheBd), 0},
 	{(uint16_t)offsetof(SwfShape, _ct), 0},
 	{(uint16_t)offsetof(SwfShape, _graphics), 0},
@@ -55,7 +56,7 @@ const As3Class SwfShape_class = {
 	"SwfShape", &Shape_class, NULL,
 	.gvt = &SwfShape_gvt,
 	.gcRefs = SwfShape_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 SwfShape *SwfShape_new(SwfCharacter *c)
@@ -229,11 +230,11 @@ void SwfShape_renderContent(SwfShape *self, BitmapData *target, Matrix *m, Color
 				leftA = colA;
 				topA = rowA;
 				if (AS3_NN(SwfCharacter *, self->_c)->regions != NULL) {
-					extA = AS3_INT(any_to_num(List_get(AS3_NN(SwfCharacter *, self->_c)->regions, AS3_INT((((Number)idxA * 2) + 1)))));
+					extA = AS3_INT(any_to_num(List_getN(AS3_NN(SwfCharacter *, self->_c)->regions, (((Number)idxA * 2) + 1))));
 					if (extA == 0) {
 						continue;
 					}
-					offA = AS3_INT(any_to_num(List_get(AS3_NN(SwfCharacter *, self->_c)->regions, AS3_INT(((Number)idxA * 2)))));
+					offA = AS3_INT(any_to_num(List_getN(AS3_NN(SwfCharacter *, self->_c)->regions, ((Number)idxA * 2))));
 					leftA += AS3_SAR(offA, 8);
 					topA += (offA & 255);
 				}
@@ -253,12 +254,12 @@ void SwfShape_renderContent(SwfShape *self, BitmapData *target, Matrix *m, Color
 			left = col;
 			top = row;
 			if (AS3_NN(SwfCharacter *, self->_c)->regions != NULL) {
-				extent = AS3_INT(any_to_num(List_get(AS3_NN(SwfCharacter *, self->_c)->regions, AS3_INT((((Number)index_ * 2) + 1)))));
+				extent = AS3_INT(any_to_num(List_getN(AS3_NN(SwfCharacter *, self->_c)->regions, (((Number)index_ * 2) + 1))));
 				if (extent == 0) {
 					index_++;
 					continue;
 				}
-				offset = AS3_INT(any_to_num(List_get(AS3_NN(SwfCharacter *, self->_c)->regions, AS3_INT(((Number)index_ * 2)))));
+				offset = AS3_INT(any_to_num(List_getN(AS3_NN(SwfCharacter *, self->_c)->regions, ((Number)index_ * 2))));
 				left += AS3_SAR(offset, 8);
 				top += (offset & 255);
 				w = (extent & 511);
@@ -324,8 +325,8 @@ bool SwfShape_hitTestLocal(SwfShape *self, Number lx, Number ly)
 		px = (px & 255);
 		py = (py & 255);
 		if (AS3_NN(SwfCharacter *, self->_c)->regions != NULL) {
-			offset = AS3_INT(any_to_num(List_get(AS3_NN(SwfCharacter *, self->_c)->regions, AS3_INT(((Number)tileIndex * 2)))));
-			extent = AS3_INT(any_to_num(List_get(AS3_NN(SwfCharacter *, self->_c)->regions, AS3_INT((((Number)tileIndex * 2) + 1)))));
+			offset = AS3_INT(any_to_num(List_getN(AS3_NN(SwfCharacter *, self->_c)->regions, ((Number)tileIndex * 2))));
+			extent = AS3_INT(any_to_num(List_getN(AS3_NN(SwfCharacter *, self->_c)->regions, (((Number)tileIndex * 2) + 1))));
 			px -= AS3_SAR(offset, 8);
 			py -= (offset & 255);
 			stride = (extent & 511);

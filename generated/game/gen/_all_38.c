@@ -66,6 +66,7 @@ static const As3GcRef _all_38_gcRefs[] = {
 	{(uint16_t)offsetof(_all_38, accessibilityProperties), 1},
 	{(uint16_t)offsetof(_all_38, scale9Grid), 0},
 	{(uint16_t)offsetof(_all_38, _clipBd), 0},
+	{(uint16_t)offsetof(_all_38, _filterBd), 0},
 	{(uint16_t)offsetof(_all_38, _cacheBd), 0},
 	{(uint16_t)offsetof(_all_38, _ct), 0},
 	{(uint16_t)offsetof(_all_38, focusRect), 1},
@@ -105,7 +106,7 @@ const As3Class _all_38_class = {
 	"_all_38", &MovieClip_class, (void *(*)(void))_all_38_new,
 	.gvt = &_all_38_gvt,
 	.gcRefs = _all_38_gcRefs,
-	.gcRefCount = 49,
+	.gcRefCount = 50,
 };
 
 _all_38 *_all_38_new(void)
@@ -148,8 +149,8 @@ Any _all_38_frame2(_all_38 *self)
 	_t3 = self, AS3_STORE_FIELD(As3List *, AS3_NN(_all_38 *, _t3), AS3_NN(_all_38 *, _t3)->p_array, List_new());
 	self->i = 1;
 	while (_t4 = self->i, (_t4 <= any_to_num(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
-		_t5 = self, AS3_STORE_WB_ANY(AS3_NN(_all_38 *, _t5)->kkk, any_num(as3_floor((Math_random() * AS3_NN(As3List *, self->p_array_org)->length))));
-		List_push(AS3_NN(As3List *, self->p_array), dyn_index_in(NULL, any_obj(self->p_array_org), self->kkk));
+		_t5 = self, AS3_STORE_WB_ANY(AS3_NN(_all_38 *, _t5)->kkk, any_num(as3_floor((Math_random() * List_length(AS3_NN(As3List *, self->p_array_org))))));
+		List_push(AS3_NN(As3List *, self->p_array), List_index_in(NULL, self->p_array_org, self->kkk));
 		List_spliceDrop(AS3_NN(As3List *, self->p_array_org), AS3_INT(any_to_num(self->kkk)), 1, NULL);
 		++self->i;
 	}
@@ -172,7 +173,7 @@ Any _all_38_frame8(_all_38 *self)
 	const char *_t3;
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
-		if ((int64_t)(AS3_NN(As3List *, self->p_array)->length) <= (int64_t)0) {
+		if ((int64_t)(List_length(AS3_NN(As3List *, self->p_array))) <= (int64_t)0) {
 			MovieClip_stop((MovieClip *)self);
 			dyn_callv_site(&_dx4, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "bgm_F", 1, (Any[]){any_str("game_start")});
 			dyn_callv_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "footer"), "retry"), "gotoAndStop", 1, (Any[]){any_str("on")});

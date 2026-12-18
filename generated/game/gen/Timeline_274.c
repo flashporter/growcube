@@ -49,6 +49,7 @@ static const As3GcRef Timeline_274_gcRefs[] = {
 	{(uint16_t)offsetof(Timeline_274, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Timeline_274, scale9Grid), 0},
 	{(uint16_t)offsetof(Timeline_274, _clipBd), 0},
+	{(uint16_t)offsetof(Timeline_274, _filterBd), 0},
 	{(uint16_t)offsetof(Timeline_274, _cacheBd), 0},
 	{(uint16_t)offsetof(Timeline_274, _ct), 0},
 	{(uint16_t)offsetof(Timeline_274, focusRect), 1},
@@ -70,7 +71,7 @@ const As3Class Timeline_274_class = {
 	"Timeline_274", &MovieClip_class, (void *(*)(void))Timeline_274_new,
 	.gvt = &Timeline_274_gvt,
 	.gcRefs = Timeline_274_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 32,
 };
 
 Timeline_274 *Timeline_274_new(void)

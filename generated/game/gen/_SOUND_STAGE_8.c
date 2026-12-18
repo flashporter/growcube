@@ -47,6 +47,7 @@ static const As3GcRef _SOUND_STAGE_8_gcRefs[] = {
 	{(uint16_t)offsetof(_SOUND_STAGE_8, accessibilityProperties), 1},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, scale9Grid), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, _clipBd), 0},
+	{(uint16_t)offsetof(_SOUND_STAGE_8, _filterBd), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, _cacheBd), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, _ct), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class _SOUND_STAGE_8_class = {
 	"_SOUND_STAGE_8", &MovieClip_class, (void *(*)(void))_SOUND_STAGE_8_new,
 	.gvt = &_SOUND_STAGE_8_gvt,
 	.gcRefs = _SOUND_STAGE_8_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 };
 
 _SOUND_STAGE_8 *_SOUND_STAGE_8_new(void)

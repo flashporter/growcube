@@ -57,6 +57,7 @@ static const As3GcRef SEm_34_gcRefs[] = {
 	{(uint16_t)offsetof(SEm_34, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SEm_34, scale9Grid), 0},
 	{(uint16_t)offsetof(SEm_34, _clipBd), 0},
+	{(uint16_t)offsetof(SEm_34, _filterBd), 0},
 	{(uint16_t)offsetof(SEm_34, _cacheBd), 0},
 	{(uint16_t)offsetof(SEm_34, _ct), 0},
 	{(uint16_t)offsetof(SEm_34, focusRect), 1},
@@ -79,7 +80,7 @@ const As3Class SEm_34_class = {
 	"SEm_34", &MovieClip_class, (void *(*)(void))SEm_34_new,
 	.gvt = &SEm_34_gvt,
 	.gcRefs = SEm_34_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 SEm_34 *SEm_34_new(void)

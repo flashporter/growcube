@@ -1,8 +1,8 @@
 as2c report
-classes written: 227
+classes written: 231
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 191
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 192
   Accessibility
   AccessibilityProperties
   AntiAliasType
@@ -11,7 +11,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   AudioPlaybackMode
   BevelFilter
   BitmapDataChannel
-  BitmapFilter
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
@@ -82,8 +81,9 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FrameRecord
   GameInput
   GlowFilter
+  GradientBevelFilter
+  GradientGlowFilter
   GradientType
-  GraphicsTrianglePath
   GridFitType
   HTTPStatusEvent
   IllegalOperationError
@@ -119,6 +119,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   PixelSnapping
   PngDecoder
   ProgressEvent
+  Proxy
   QName
   ScriptTimeoutError
   Security
@@ -203,5 +204,5 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 284
-  S_iroiro S_medal a add align all alpha ana_ok apply b b1 b1_1 b1_2 b1_26 b1_27 b1_28 b1_29 b1_3 b1_30 b1_4 b1_5 b1_6 b1_60 b1_61 b1_62 b1_63 b1_64 b1_7 b1_8 b1_9 b2 b2_5 b2_6 b2_60 b2_61 b2_62 b2_63 b2_7 b3 b3_28 b3_29 b3_30 b4_20 b4_21 b4_22 b5_22 b5_23 b5_24 b6_1 b6_10 b6_11 b6_12 b6_13 b6_14 b6_15 b6_16 b6_17 b6_2 b6_3 b6_4 b6_5 b6_6 b6_7 b6_8 b6_9 b_frame ball ball1 ball2 ball_ok ball_rakka bane bane_ok bgm_F bgm_on bigfire c catch_chu chijo00 chijo01 chijo02 chijo03 chijou_mae chijou_ushiro chuushi clear close color cong_chu connect constructor d d_name daiza01 daiza02 daiza03 dandan_taki data dodai dupli eda end enterFrame f_medal f_skip fire flower flush font footer fps_fff fps_i fps_org g game_joutai game_owari go_on gold gotoAndPlay gotoAndStop green grow grow_chu h1 h2 h_catch hashi hashi_ok hashigo hashigo_ok hobbit hobbit_guruguru hobbit_hashigo hobbit_paip_in hobbit_shoki hone hone_rakka how_to how_to_on i id3 ike_ok ikikaeri indent index init input invert junban junbanNext junban_ari junban_array kame_head keyDown kick_first kinshi_F kubi kubi_ball kubi_nashi lang_i leading length lv6 lv6_frame lv_count m m1 m10 m2 m3 m3max m4 m5 m6 m7 m8 maku max_check max_i mc_array mc_push_F me1 me2 medal medal_ok mochiageru mochiageru2 mode_i mouseDown mouseMove mouseUp nemuke neteru nextFrame now_bgm o o1 o2 o6 object okiro ootaki open p p1 p10 p2 p4 p6 p8 p9 paip paip01 paip02 paip03 paip4 paip4_5 paip5 paip5_ok paip6_ok paip_hole paip_wakka panel panel_i panel_zumi_i play prevFrame push render retry s s1 s2 s3 s6 s_bgm s_se saki save_F score_F se_F se_on seiki shita_ago shoki size skip sonota split start stop subtract suigen t t4 t7 t8 t_max_i taimatsu taimatsu_on taki taki01 taki_go takusu tane target teashi_ok tomare tounyu tsubo tsubo_flower tsubo_sechi tsubo_tsuta tsubo_ware tsuukoudome tweet_off_F tweet_on_F vase visible w x y yakuwari yuge
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 286
+  S_iroiro S_medal UTC a add align all alpha ana_ok apply b b1 b1_1 b1_2 b1_26 b1_27 b1_28 b1_29 b1_3 b1_30 b1_4 b1_5 b1_6 b1_60 b1_61 b1_62 b1_63 b1_64 b1_7 b1_8 b1_9 b2 b2_5 b2_6 b2_60 b2_61 b2_62 b2_63 b2_7 b3 b3_28 b3_29 b3_30 b4_20 b4_21 b4_22 b5_22 b5_23 b5_24 b6_1 b6_10 b6_11 b6_12 b6_13 b6_14 b6_15 b6_16 b6_17 b6_2 b6_3 b6_4 b6_5 b6_6 b6_7 b6_8 b6_9 b_frame ball ball1 ball2 ball_ok ball_rakka bane bane_ok bgm_F bgm_on bigfire c catch_chu chijo00 chijo01 chijo02 chijo03 chijou_mae chijou_ushiro chuushi clear close color cong_chu connect constructor d d_name daiza01 daiza02 daiza03 dandan_taki data dodai dupli eda end enterFrame f_medal f_skip fire flower flush font footer fps_fff fps_i fps_org g game_joutai game_owari go_on gold gotoAndPlay gotoAndStop green grow grow_chu h h1 h2 h_catch hashi hashi_ok hashigo hashigo_ok hobbit hobbit_guruguru hobbit_hashigo hobbit_paip_in hobbit_shoki hone hone_rakka how_to how_to_on i id3 ike_ok ikikaeri indent index init input invert junban junbanNext junban_ari junban_array kame_head keyDown kick_first kinshi_F kubi kubi_ball kubi_nashi lang_i leading length lv6 lv6_frame lv_count m m1 m10 m2 m3 m3max m4 m5 m6 m7 m8 maku max_check max_i mc_array mc_push_F me1 me2 medal medal_ok mochiageru mochiageru2 mode_i mouseDown mouseMove mouseUp nemuke neteru nextFrame now_bgm o o1 o2 o6 object okiro ootaki open p p1 p10 p2 p4 p6 p8 p9 paip paip01 paip02 paip03 paip4 paip4_5 paip5 paip5_ok paip6_ok paip_hole paip_wakka panel panel_i panel_zumi_i play prevFrame push render retry s s1 s2 s3 s6 s_bgm s_se saki save_F score_F se_F se_on seiki shita_ago shoki size skip sonota split start stop subtract suigen t t4 t7 t8 t_max_i taimatsu taimatsu_on taki taki01 taki_go takusu tane target teashi_ok tomare tounyu tsubo tsubo_flower tsubo_sechi tsubo_tsuta tsubo_ware tsuukoudome tweet_off_F tweet_on_F vase visible w x y yakuwari yuge

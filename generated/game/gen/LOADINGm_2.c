@@ -47,6 +47,7 @@ static const As3GcRef LOADINGm_2_gcRefs[] = {
 	{(uint16_t)offsetof(LOADINGm_2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(LOADINGm_2, scale9Grid), 0},
 	{(uint16_t)offsetof(LOADINGm_2, _clipBd), 0},
+	{(uint16_t)offsetof(LOADINGm_2, _filterBd), 0},
 	{(uint16_t)offsetof(LOADINGm_2, _cacheBd), 0},
 	{(uint16_t)offsetof(LOADINGm_2, _ct), 0},
 	{(uint16_t)offsetof(LOADINGm_2, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class LOADINGm_2_class = {
 	"LOADINGm_2", &MovieClip_class, (void *(*)(void))LOADINGm_2_new,
 	.gvt = &LOADINGm_2_gvt,
 	.gcRefs = LOADINGm_2_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 };
 
 LOADINGm_2 *LOADINGm_2_new(void)
