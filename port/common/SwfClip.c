@@ -2,7 +2,7 @@
 #include "growcube_port.h"
 
 /* MovieClip.renderTree: true when the clip has drawn its children (some as pictures) */
-/* as2c-base: e1ebd3b6f585 */
+/* as2c-base: 6e6cbc44c3f8 */
 bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
 	int32_t n = 0;
@@ -21,7 +21,7 @@ bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *
 	const char *_t4;
 	AS3_SELF(self);
 	n = DisplayObjectContainer_get_numChildren((DisplayObjectContainer *)self->_target);
-	if (self->_baking || (n < SwfClip_BAKE_MIN)) {
+	if ((self->_baking || (n < SwfClip_BAKE_MIN)) || DisplayObject_bakeOff) {
 		return false;
 	}
 	sx = Math_sqrt(((m->a * m->a) + (m->b * m->b)));
