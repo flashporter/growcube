@@ -304,6 +304,11 @@ void SwfTimeline_load(void)
 				}
 			}
 		}
+		/* its file is read ahead, in frames with time to spare: the first show of a screen reads no file (Microputt's */
+		/* score card: 17 pictures in one frame, 2026-12-18) */
+		if (AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_PICTURE) {
+			NativePicture_ahead(AS3_CAT("_swf/", as3_num_str(AS3_NN(SwfCharacter *, c)->id)));
+		}
 		AS3_NN(As3Bytes *, data)->position = end;
 		while ((int64_t)(List_length(AS3_NN(As3List *, SwfTimeline__characters))) <= (int64_t)(AS3_NN(SwfCharacter *, c)->id)) {
 			List_push(AS3_NN(As3List *, SwfTimeline__characters), any_obj(NULL));

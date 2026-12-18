@@ -88,7 +88,7 @@ bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *
 	const char *_t4;
 	AS3_SELF(self);
 	n = DisplayObjectContainer_get_numChildren((DisplayObjectContainer *)self->_target);
-	if (self->_baking || (n < SwfClip_BAKE_MIN)) {
+	if ((self->_baking || (n < SwfClip_BAKE_MIN)) || DisplayObject_bakeOff) {
 		return false;
 	}
 	sx = Math_sqrt(((m->a * m->a) + (m->b * m->b)));
@@ -194,6 +194,8 @@ bool SwfClip_bake(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Numb
 	As3List *b = NULL;
 	int32_t w = 0;
 	int32_t h = 0;
+	Number left = NAN;
+	Number top = NAN;
 	BitmapData *made = NULL;
 	const char *above = NULL;
 	Number _t1;
@@ -207,9 +209,17 @@ bool SwfClip_bake(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Numb
 	b = DisplayObjectContainer_rangeBounds((DisplayObjectContainer *)self->_target, from, to);
 	w = 0;
 	h = 0;
+	/* the picture begins on a whole pixel of the clip's scale: a child on a whole pixel is drawn into it at a whole */
+	/* pixel too, a plain copy. At the place of the leftmost child it was drawn smoothed between two pixels, also the */
+	/* stage-sized background of a Microputt hole that began 186.85 to its right: 60 ms in Azahar, and the picture */
+	/* blurred (T_SwfTimeline "between pixels") */
+	left = 0;
+	top = 0;
 	if (b != NULL) {
-		w = AS3_INT((ceil((((any_to_num(List_get(b, 2)) - any_to_num(List_get(b, 0)))) * sx)) + 2));
-		h = AS3_INT((ceil((((any_to_num(List_get(b, 3)) - any_to_num(List_get(b, 1)))) * sy)) + 2));
+		left = as3_floor((any_to_num(List_get(b, 0)) * sx));
+		top = as3_floor((any_to_num(List_get(b, 1)) * sy));
+		w = AS3_INT(((ceil((any_to_num(List_get(b, 2)) * sx)) - left) + 2));
+		h = AS3_INT(((ceil((any_to_num(List_get(b, 3)) * sy)) - top) + 2));
 	}
 	if (((b == NULL) || (((Number)w * h) > SwfClip_BAKE_MAX)) || (((((Number)w * h) > SwfClip_EMPTY_SMALL) && (_t1 = ((Number)w * h), (_t1 > (((_t2 = SwfClip_EMPTY, (_t2 * SwfClip_drawnArea((SwfClip *)self, from, to))) * sx) * sy)))))) {
 		AS3_NN(SwfChunk *, chunk)->still = 0;
@@ -217,8 +227,8 @@ bool SwfClip_bake(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Numb
 		AS3_NN(SwfChunk *, chunk)->skip = SwfClip_BACK_OFF;
 		return false;
 	}
-	AS3_NN(SwfChunk *, chunk)->ox = (any_to_num(List_get(b, 0)) - ((Number)1 / sx));
-	AS3_NN(SwfChunk *, chunk)->oy = (any_to_num(List_get(b, 1)) - ((Number)1 / sy));
+	AS3_NN(SwfChunk *, chunk)->ox = ((Number)((left - 1)) / sx);
+	AS3_NN(SwfChunk *, chunk)->oy = ((Number)((top - 1)) / sy);
 	/* the same bitmap again when it has the size (a new one is a new texture: cleared, uploaded, and a collection */
 	/* later); one is made at most once a frame, and the frame before has been played (as DisplayObject._cacheBd) */
 	/* (a bitmap that is a little larger does: its texture is the same, and the sizes of a run that animates differ by */
