@@ -30,26 +30,36 @@ static As3DynSite _dx26; /* a dynamic access's site */
 
 static const GameVT __211_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -68,28 +78,40 @@ static const As3GcRef __211_gcRefs[] = {
 	{(uint16_t)offsetof(__211, _parent), 0},
 	{(uint16_t)offsetof(__211, loadedBy), 0},
 	{(uint16_t)offsetof(__211, blendMode), 0},
-	{(uint16_t)offsetof(__211, filters), 0},
+	{(uint16_t)offsetof(__211, ownFilters), 0},
 	{(uint16_t)offsetof(__211, scrollRect), 0},
 	{(uint16_t)offsetof(__211, opaqueBackground), 1},
 	{(uint16_t)offsetof(__211, accessibilityProperties), 1},
 	{(uint16_t)offsetof(__211, scale9Grid), 0},
 	{(uint16_t)offsetof(__211, _clipBd), 0},
 	{(uint16_t)offsetof(__211, _filterBd), 0},
+	{(uint16_t)offsetof(__211, _filterSrcBd), 0},
+	{(uint16_t)offsetof(__211, _filterLocBd), 0},
 	{(uint16_t)offsetof(__211, _cacheBd), 0},
 	{(uint16_t)offsetof(__211, _ct), 0},
+	{(uint16_t)offsetof(__211, _hitBox), 0},
+	{(uint16_t)offsetof(__211, holder), 0},
 	{(uint16_t)offsetof(__211, focusRect), 1},
 	{(uint16_t)offsetof(__211, contextMenu), 1},
+	{(uint16_t)offsetof(__211, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(__211, _children), 0},
+	{(uint16_t)offsetof(__211, _outline), 0},
+	{(uint16_t)offsetof(__211, _still), 0},
 	{(uint16_t)offsetof(__211, hitArea), 0},
-	{(uint16_t)offsetof(__211, soundTransform), 1},
+	{(uint16_t)offsetof(__211, _soundTransform), 0},
 	{(uint16_t)offsetof(__211, _graphics), 0},
+	{(uint16_t)offsetof(__211, _dropTarget), 0},
 	{(uint16_t)offsetof(__211, _swfShow), 1},
 	{(uint16_t)offsetof(__211, _swfDraw), 1},
 	{(uint16_t)offsetof(__211, _labelNames), 0},
 	{(uint16_t)offsetof(__211, _labelFrames), 0},
+	{(uint16_t)offsetof(__211, _labelNow), 0},
 	{(uint16_t)offsetof(__211, _scripts), 1},
-	{(uint16_t)offsetof(__211, currentScene), 1},
-	{(uint16_t)offsetof(__211, scenes), 0},
+	{(uint16_t)offsetof(__211, _sceneNames), 0},
+	{(uint16_t)offsetof(__211, _swfDrop), 1},
+	{(uint16_t)offsetof(__211, _swfStream), 0},
+	{(uint16_t)offsetof(__211, _scenes), 0},
+	{(uint16_t)offsetof(__211, _sceneFrom), 0},
 	{(uint16_t)offsetof(__211, m8), 0},
 	{(uint16_t)offsetof(__211, b1), 0},
 	{(uint16_t)offsetof(__211, b2), 0},
@@ -102,7 +124,8 @@ const As3Class __211_class = {
 	"__211", &MovieClip_class, (void *(*)(void))__211_new,
 	.gvt = &__211_gvt,
 	.gcRefs = __211_gcRefs,
-	.gcRefCount = 38,
+	.gcRefCount = 50,
+	.qualified = "grow_cube_v2_fla::__211",
 };
 
 __211 *__211_new(void)
@@ -185,12 +208,12 @@ Any __211_frame31(__211 *self)
 	AS3_SELF(self);
 	self->i = 1;
 	while ((int64_t)self->i <= (int64_t)3) {
-		dyn_callv_site(&_dx10, NULL, dyn_index_in(NULL, any_obj(self), any_str(AS3_CAT("b", as3_num_str(self->i)))), "gotoAndPlay", 1, (Any[]){any_str("kinoko")});
+		dyn_callv_site(&_dx10, NULL, dyn_index_joined(NULL, any_obj(self), "b", self->i), "gotoAndPlay", 1, (Any[]){any_str("kinoko")});
 		++self->i;
 	}
 	self->i = 1;
 	while ((int64_t)self->i <= (int64_t)3) {
-		dyn_callv_site(&_dx12, NULL, dyn_get_site(&_dx11, NULL, dyn_index_in(NULL, any_obj(self), any_str(AS3_CAT("b", as3_num_str(self->i)))), "b1"), "play", 0, NULL);
+		dyn_callv_site(&_dx12, NULL, dyn_get_site(&_dx11, NULL, dyn_index_joined(NULL, any_obj(self), "b", self->i), "b1"), "play", 0, NULL);
 		++self->i;
 	}
 	MovieClip_stop((MovieClip *)self);

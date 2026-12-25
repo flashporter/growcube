@@ -1,44 +1,64 @@
 as2c report
-classes written: 231
+classes written: 283
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 192
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 281
   Accessibility
   AccessibilityProperties
+  ActivityEvent
   AntiAliasType
-  ApplicationDomain
   AsyncErrorEvent
   AudioPlaybackMode
-  BevelFilter
+  Avm1Flash
   BitmapDataChannel
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
-  BlurFilter
+  BreakOpportunity
+  CFFHinting
+  CSMSettings
+  Camera
   Capabilities
   CapsStyle
-  ColorMatrixFilter
-  Context3DCompareMode
-  Context3DTextureFormat
+  Clipboard
+  ClipboardFormats
+  Collator
+  CollatorMode
+  ContentElement
+  Context3DBufferUsage
+  Context3DClearMask
+  Context3DFillMode
+  Context3DRenderMode
   ContextMenu
   ContextMenuBuiltInItems
+  ContextMenuClipboardItems
   ContextMenuEvent
   ContextMenuItem
-  ConvolutionFilter
+  CurrencyFormatter
+  CurrencyParseResult
+  DataEvent
   DatagramSocket
+  DateTimeFormatter
+  DateTimeNameContext
+  DateTimeNameStyle
+  DateTimeStyle
   DebugPathDisplay
   DefinitionError
+  DeleteObjectSample
+  DigitCase
+  DigitWidth
   DisplacementMapFilter
-  DropShadowFilter
+  EastAsianJustifier
   ElementFormat
-  Endian
   EvalError
   ExtensionContext
   ExternalInterface
   File
   FileFilter
+  FileListEvent
   FileMode
   FileReference
+  FileReferenceList
   FileStream
   FlxAnim
   FlxBasic
@@ -70,89 +90,133 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FlxTimer
   FlxU
   FlxWindow
-  FocusEvent
   Font
   FontDescription
   FontLookup
+  FontMetrics
   FontPosture
   FontStyle
   FontType
   FontWeight
   FrameRecord
+  FullScreenEvent
   GameInput
-  GlowFilter
-  GradientBevelFilter
-  GradientGlowFilter
-  GradientType
+  GraphicElement
   GridFitType
+  GroupElement
   HTTPStatusEvent
-  IllegalOperationError
+  IME
+  IMEConversionMode
+  ISearchableText
+  ISimpleTextSelection
+  ImageDecodingPolicy
   Input
-  InterpolationMethod
   InvalidSWFError
+  JPEGLoaderContext
   JSON
   JSONParser
   JointStyle
+  JustificationStyle
+  Kerning
   Keyboard
+  KeyboardType
   KongregateOffline
   KongregateOfflinePart
+  LastOperationStatus
+  LigatureLevel
+  LineJustification
   LineScaleMode
   Loader
   LoaderContext
   LocalConnection
+  LocaleData
+  LocaleID
   Log
   MemoryError
+  Microphone
+  MicrophoneEnhancedMode
   Mouse
   MouseCursor
   MouseCursorData
   MouseRecord
   Multitouch
   MultitouchInputMode
+  NationalDigitsType
   NativeApplication
   NativeProcess
   NativeProcessExitEvent
   NativeProcessStartupInfo
+  NetConnection
   NetStatusEvent
+  NetStream
+  NewObjectSample
+  NumberFormatter
+  NumberParseResult
   ObjectEncoding
-  Orientation3D
   Perf
   PixelSnapping
   PngDecoder
-  ProgressEvent
+  PrintJob
+  PrintJobOptions
+  PrintJobOrientation
   Proxy
   QName
+  RenderingMode
+  Responder
+  Sample
   ScriptTimeoutError
+  SecureSocket
   Security
   SecurityDomain
   SecurityError
   SecurityErrorEvent
+  SecurityPanel
   ShaderFilter
-  ShaderInput
   ShaderJob
-  ShaderParameter
-  SpreadMethod
+  ShaderPrecision
+  Socket
+  SoundAsset
+  SoundCodec
+  SpaceJustifier
+  StackFrame
   StackOverflowError
   StageAlign
   StageDisplayState
   StageOrientation
   StageOrientationEvent
+  StageVideoEvent
   StatusEvent
+  StringTools
   SwfHeader
   SwfSound
+  SyncEvent
   SyntaxError
   System
   SystemIdleMode
+  TabAlignment
+  TabStop
+  TextBaseline
   TextBlock
+  TextColorType
+  TextDisplayMode
   TextElement
   TextFieldAutoSize
   TextFormatAlign
+  TextJustifier
   TextLine
+  TextLineCreationResult
+  TextLineLetters
+  TextLineMirrorRegion
+  TextLineValidity
+  TextRenderer
+  TextRotation
   Timer
   TimerEvent
   TimerManager
   TouchEvent
   TransformGestureEvent
   TriangleCulling
+  TypographicCase
   URLLoader
   URLLoaderDataFormat
   URLRequestHeader
@@ -162,39 +226,68 @@ classes not linked (nothing the document classes reach names them; the Flash com
   Utils3D
   VCR
   VerifyError
-  Video
+  VideoEvent
+  VideoStatus
   Vis
   Watch
   WatchEntry
+  XMLDocument
   XMLNode
+  XMLNodeType
+  XMLSocket
   flash_ui_Keyboard
   flash_ui_Mouse
   pkgfn_casi32
   pkgfn_clearInterval
+  pkgfn_clearSamples
   pkgfn_clearTimeout
   pkgfn_decodeURIComponent
-  pkgfn_domain
   pkgfn_encodeURIComponent
+  pkgfn_enterDebugger
+  pkgfn_fscommand
+  pkgfn_getClassByAlias
+  pkgfn_getGetterInvocationCount
+  pkgfn_getInvocationCount
+  pkgfn_getLexicalScopes
+  pkgfn_getMasterString
+  pkgfn_getMemberNames
+  pkgfn_getSampleCount
+  pkgfn_getSamples
+  pkgfn_getSavedThis
+  pkgfn_getSetterInvocationCount
+  pkgfn_getSize
+  pkgfn_isGetterSetter
   pkgfn_lf32
   pkgfn_lf64
   pkgfn_li16
   pkgfn_li32
   pkgfn_li8
   pkgfn_mfence
+  pkgfn_nameAt
+  pkgfn_nextIndex
+  pkgfn_pauseSampling
   pkgfn_registerClassAlias
-  pkgfn_scratch
+  pkgfn_sampleInternalAllocs
   pkgfn_sendToURL
   pkgfn_setInterval
+  pkgfn_setSamplerCallback
   pkgfn_setTimeout
   pkgfn_sf32
   pkgfn_sf64
   pkgfn_si16
   pkgfn_si32
   pkgfn_si8
+  pkgfn_startSampling
+  pkgfn_stopSampling
   pkgfn_sxi1
   pkgfn_sxi16
   pkgfn_sxi8
-  pkgvar__scratch
+  pkgfn_valueAt
+  pkgvar__lists
+
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 2
+  ApplicationDomain.as:26: return getDefinitionByName(name);
+  ApplicationDomain.as:32: return getDefinitionByName(name) != null;
 
 classes that crashed the tool: 0
 
@@ -204,5 +297,15 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 286
-  S_iroiro S_medal UTC a add align all alpha ana_ok apply b b1 b1_1 b1_2 b1_26 b1_27 b1_28 b1_29 b1_3 b1_30 b1_4 b1_5 b1_6 b1_60 b1_61 b1_62 b1_63 b1_64 b1_7 b1_8 b1_9 b2 b2_5 b2_6 b2_60 b2_61 b2_62 b2_63 b2_7 b3 b3_28 b3_29 b3_30 b4_20 b4_21 b4_22 b5_22 b5_23 b5_24 b6_1 b6_10 b6_11 b6_12 b6_13 b6_14 b6_15 b6_16 b6_17 b6_2 b6_3 b6_4 b6_5 b6_6 b6_7 b6_8 b6_9 b_frame ball ball1 ball2 ball_ok ball_rakka bane bane_ok bgm_F bgm_on bigfire c catch_chu chijo00 chijo01 chijo02 chijo03 chijou_mae chijou_ushiro chuushi clear close color cong_chu connect constructor d d_name daiza01 daiza02 daiza03 dandan_taki data dodai dupli eda end enterFrame f_medal f_skip fire flower flush font footer fps_fff fps_i fps_org g game_joutai game_owari go_on gold gotoAndPlay gotoAndStop green grow grow_chu h h1 h2 h_catch hashi hashi_ok hashigo hashigo_ok hobbit hobbit_guruguru hobbit_hashigo hobbit_paip_in hobbit_shoki hone hone_rakka how_to how_to_on i id3 ike_ok ikikaeri indent index init input invert junban junbanNext junban_ari junban_array kame_head keyDown kick_first kinshi_F kubi kubi_ball kubi_nashi lang_i leading length lv6 lv6_frame lv_count m m1 m10 m2 m3 m3max m4 m5 m6 m7 m8 maku max_check max_i mc_array mc_push_F me1 me2 medal medal_ok mochiageru mochiageru2 mode_i mouseDown mouseMove mouseUp nemuke neteru nextFrame now_bgm o o1 o2 o6 object okiro ootaki open p p1 p10 p2 p4 p6 p8 p9 paip paip01 paip02 paip03 paip4 paip4_5 paip5 paip5_ok paip6_ok paip_hole paip_wakka panel panel_i panel_zumi_i play prevFrame push render retry s s1 s2 s3 s6 s_bgm s_se saki save_F score_F se_F se_on seiki shita_ago shoki size skip sonota split start stop subtract suigen t t4 t7 t8 t_max_i taimatsu taimatsu_on taki taki01 taki_go takusu tane target teashi_ok tomare tounyu tsubo tsubo_flower tsubo_sechi tsubo_tsuta tsubo_ware tsuukoudome tweet_off_F tweet_on_F vase visible w x y yakuwari yuge
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 327
+  S_iroiro S_medal UTC a activate add align all alpha ana_ok apply b b1 b1_1 b1_2 b1_26 b1_27 b1_28 b1_29 b1_3 b1_30 b1_4 b1_5 b1_6 b1_60 b1_61 b1_62 b1_63 b1_64 b1_7 b1_8 b1_9 b2 b2_5 b2_6 b2_60 b2_61 b2_62 b2_63 b2_7 b3 b3_28 b3_29 b3_30 b4_20 b4_21 b4_22 b5_22 b5_23 b5_24 b6_1 b6_10 b6_11 b6_12 b6_13 b6_14 b6_15 b6_16 b6_17 b6_2 b6_3 b6_4 b6_5 b6_6 b6_7 b6_8 b6_9 b_frame ball ball1 ball2 ball_ok ball_rakka bane bane_ok bgm_F bgm_on bigfire bold bubbles c cancelable catch_chu chijo00 chijo01 chijo02 chijo03 chijou_mae chijou_ushiro chuushi clamp clear close color cong_chu connect constructor copy cut d d_name daiza01 daiza02 daiza03 dandan_taki data display dodai dupli eda end enterFrame error eventPhase f_medal f_skip face fire flower flush font fontFamily fontSize fontStyle fontWeight footer fps_fff fps_i fps_org g game_joutai game_owari go go_on gold gotoAndPlay gotoAndStop green grow grow_chu h h1 h2 h_catch hashi hashi_ok hashigo hashigo_ok height hobbit hobbit_guruguru hobbit_hashigo hobbit_paip_in hobbit_shoki hone hone_rakka how_to how_to_on i id3 ike_ok ikikaeri indent index init inner input interpolationMethod invert italic junban junbanNext junban_ari junban_array kame_head keep kerning keyDown kick_first kinshi_F kubi kubi_ball kubi_nashi lang_i leading left length letterSpacing lv6 lv6_frame lv_count m m1 m10 m2 m3 m3max m4 m5 m6 m7 m8 maku marginLeft marginRight max_check max_i mc_array mc_push_F me1 me2 medal medal_ok mochiageru mochiageru2 mode_i mouseDown mouseMove mouseUp nearest nemuke neteru nextFrame now_bgm o o1 o2 o6 object okiro one ootaki open p p1 p10 p2 p4 p6 p8 p9 paip paip01 paip02 paip03 paip4 paip4_5 paip5 paip5_ok paip6_ok paip_hole paip_wakka panel panel_i panel_zumi_i picture play prevFrame push removed render repeat retry right s s1 s2 s3 s6 s_bgm s_se saki save_F score_F se_F se_on seiki shita_ago shoki size skip sonota sound split spreadMethod start stop subtract suigen t t4 t7 t8 t_max_i taimatsu taimatsu_on taki taki01 taki_go takusu tane target teashi_ok textAlign textDecoration textIndent tomare tounyu tsubo tsubo_flower tsubo_sechi tsubo_tsuta tsubo_ware tsuukoudome tweet_off_F tweet_on_F type underline vase visible w width x y yakuwari yuge z
+
+faults on the 3DS (faults.py): 0 will be wrong or slow, 5 to look at
+  SPEED
+     * many objects: grow_cube_v2.swf  grow_cube_v2_fla.all_60: 5894 objects shown at once (2 clips have it)
+     * masks: grow_cube_v2.swf  grow_cube_v2_fla.all_60: 21 masks over what moves at once (2 clips have it)
+     * outlines: grow_cube_v2.swf  grow_cube_v2_fla.all_60: 229 KB of outlines on the screen at once (2 clips have it)
+  WAITING
+     * looks at its own address: grow_cube_v2_fla/MainTimeline.as:354  url: a site lock? port.json "url" is NOT set
+  NOT LIKE FLASH
+     * sound of a frame: grow_cube_v2.swf  played whole and at its own loudness, without an envelope (1), an in point (1), an out point (2)

@@ -11,26 +11,36 @@ static As3DynSite _dx7; /* a dynamic access's site */
 
 static const GameVT Timeline_273_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -49,28 +59,40 @@ static const As3GcRef Timeline_273_gcRefs[] = {
 	{(uint16_t)offsetof(Timeline_273, _parent), 0},
 	{(uint16_t)offsetof(Timeline_273, loadedBy), 0},
 	{(uint16_t)offsetof(Timeline_273, blendMode), 0},
-	{(uint16_t)offsetof(Timeline_273, filters), 0},
+	{(uint16_t)offsetof(Timeline_273, ownFilters), 0},
 	{(uint16_t)offsetof(Timeline_273, scrollRect), 0},
 	{(uint16_t)offsetof(Timeline_273, opaqueBackground), 1},
 	{(uint16_t)offsetof(Timeline_273, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Timeline_273, scale9Grid), 0},
 	{(uint16_t)offsetof(Timeline_273, _clipBd), 0},
 	{(uint16_t)offsetof(Timeline_273, _filterBd), 0},
+	{(uint16_t)offsetof(Timeline_273, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Timeline_273, _filterLocBd), 0},
 	{(uint16_t)offsetof(Timeline_273, _cacheBd), 0},
 	{(uint16_t)offsetof(Timeline_273, _ct), 0},
+	{(uint16_t)offsetof(Timeline_273, _hitBox), 0},
+	{(uint16_t)offsetof(Timeline_273, holder), 0},
 	{(uint16_t)offsetof(Timeline_273, focusRect), 1},
 	{(uint16_t)offsetof(Timeline_273, contextMenu), 1},
+	{(uint16_t)offsetof(Timeline_273, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Timeline_273, _children), 0},
+	{(uint16_t)offsetof(Timeline_273, _outline), 0},
+	{(uint16_t)offsetof(Timeline_273, _still), 0},
 	{(uint16_t)offsetof(Timeline_273, hitArea), 0},
-	{(uint16_t)offsetof(Timeline_273, soundTransform), 1},
+	{(uint16_t)offsetof(Timeline_273, _soundTransform), 0},
 	{(uint16_t)offsetof(Timeline_273, _graphics), 0},
+	{(uint16_t)offsetof(Timeline_273, _dropTarget), 0},
 	{(uint16_t)offsetof(Timeline_273, _swfShow), 1},
 	{(uint16_t)offsetof(Timeline_273, _swfDraw), 1},
 	{(uint16_t)offsetof(Timeline_273, _labelNames), 0},
 	{(uint16_t)offsetof(Timeline_273, _labelFrames), 0},
+	{(uint16_t)offsetof(Timeline_273, _labelNow), 0},
 	{(uint16_t)offsetof(Timeline_273, _scripts), 1},
-	{(uint16_t)offsetof(Timeline_273, currentScene), 1},
-	{(uint16_t)offsetof(Timeline_273, scenes), 0},
+	{(uint16_t)offsetof(Timeline_273, _sceneNames), 0},
+	{(uint16_t)offsetof(Timeline_273, _swfDrop), 1},
+	{(uint16_t)offsetof(Timeline_273, _swfStream), 0},
+	{(uint16_t)offsetof(Timeline_273, _scenes), 0},
+	{(uint16_t)offsetof(Timeline_273, _sceneFrom), 0},
 	{(uint16_t)offsetof(Timeline_273, tsubo), 0},
 	{(uint16_t)offsetof(Timeline_273, m14), 0},
 	{(uint16_t)offsetof(Timeline_273, MC_shoki), 1},
@@ -79,7 +101,8 @@ const As3Class Timeline_273_class = {
 	"Timeline_273", &MovieClip_class, (void *(*)(void))Timeline_273_new,
 	.gvt = &Timeline_273_gvt,
 	.gcRefs = Timeline_273_gcRefs,
-	.gcRefCount = 34,
+	.gcRefCount = 46,
+	.qualified = "grow_cube_v2_fla::Timeline_273",
 };
 
 Timeline_273 *Timeline_273_new(void)
@@ -115,16 +138,16 @@ Any Timeline_273_frame1(Timeline_273 *self)
 		}
 		if (as3_streq(self->name, "tsubo")) {
 			if (any_eq(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "tsubo_sechi"), any_num(0))) {
-				self->visible = false;
+				as3_shown_bool(&self->visible, offsetof(Timeline_273, visible), false);
 				MovieClip_stop((MovieClip *)self);
 			} else if (any_eq(dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "tsubo_ware"), any_num(1))) {
 				MovieClip_gotoAndStop((MovieClip *)self, any_str("ware"), NULL);
 			} else {
-				self->visible = true;
+				as3_shown_bool(&self->visible, offsetof(Timeline_273, visible), true);
 				MovieClip_stop((MovieClip *)self);
 			}
 		} else {
-			self->visible = false;
+			as3_shown_bool(&self->visible, offsetof(Timeline_273, visible), false);
 			MovieClip_stop((MovieClip *)self);
 		}
 	}

@@ -9,6 +9,7 @@ const As3Class SwfSymbols_class = {
 	"SwfSymbols", NULL, (void *(*)(void))SwfSymbols_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::SwfSymbols",
 };
 
 SwfSymbols *SwfSymbols_new(void)
@@ -44,6 +45,23 @@ int32_t SwfSymbols_idOf(Any o)
 }
 
 int32_t SwfSymbols_find(Any o)
+{
+	int32_t id = 0;
+	id = (-1);
+	if (id < 0) {
+		id = SwfSymbols_find0(o);
+	}
+	if (id < 0) {
+		id = SwfSymbols_find1(o);
+	}
+	if (id < 0) {
+		id = SwfSymbols_find2(o);
+	}
+	return id;
+	return 0;
+}
+
+int32_t SwfSymbols_find0(Any o)
 {
 	if (as3_is(any_to_inst(o), &MEDAL_TOBIDASHI_class)) {
 		return 8;
@@ -225,6 +243,12 @@ int32_t SwfSymbols_find(Any o)
 	if (as3_is(any_to_inst(o), &__167_class)) {
 		return 379;
 	}
+	return (-1);
+	return 0;
+}
+
+int32_t SwfSymbols_find1(Any o)
+{
 	if (as3_is(any_to_inst(o), &__174_class)) {
 		return 395;
 	}
@@ -405,6 +429,12 @@ int32_t SwfSymbols_find(Any o)
 	if (as3_is(any_to_inst(o), &Timeline_304_class)) {
 		return 684;
 	}
+	return (-1);
+	return 0;
+}
+
+int32_t SwfSymbols_find2(Any o)
+{
 	if (as3_is(any_to_inst(o), &Timeline_310_class)) {
 		return 695;
 	}
@@ -746,6 +776,291 @@ DisplayObject *SwfSymbols_create(int32_t id)
 	return NULL;
 }
 
+/* the class a symbol is linked to: SwfTimeline.create asks for it to give the object its parent before */
+/* its constructor body runs (DisplayObject.adoptingParent; T_SwfTimeline's SwfParentCase) */
+const void *SwfSymbols_classOf(int32_t id)
+{
+	switch (id) {
+	case 8:
+		return &MEDAL_TOBIDASHI_class;
+	case 11:
+		return &Timeline_349_class;
+	case 13:
+		return &MEDAL_UP_class;
+	case 18:
+		return &LEVELUP_79_class;
+	case 20:
+		return &LEVEL_UP_class;
+	case 24:
+		return &LOADINGm_2_class;
+	case 28:
+		return &loading_m_1_class;
+	case 35:
+		return &Timeline_4_class;
+	case 53:
+		return &_SOUNDm_7_class;
+	case 57:
+		return &_SOUND_STAGE_8_class;
+	case 67:
+		return &Timeline_12_class;
+	case 71:
+		return &Timeline_21_class;
+	case 73:
+		return &Timeline_17_class;
+	case 76:
+		return &logo_eyezmaze_25_class;
+	case 78:
+		return &Timeline_22_class;
+	case 84:
+		return &Timeline_26_class;
+	case 96:
+		return &SEm_34_class;
+	case 98:
+		return &BGMm_37_class;
+	case 101:
+		return &Timeline_30_class;
+	case 106:
+		return &Timeline_40_class;
+	case 107:
+		return &Timeline_41_class;
+	case 108:
+		return &Timeline_43_class;
+	case 133:
+		return &_0_44_class;
+	case 142:
+		return &Timeline_39_class;
+	case 143:
+		return &_all_38_class;
+	case 163:
+		return &Timeline_61_class;
+	case 166:
+		return &Timeline_70_class;
+	case 171:
+		return &Timeline_72_class;
+	case 173:
+		return &LEVELUP_76_class;
+	case 175:
+		return &Timeline_71_class;
+	case 181:
+		return &Timeline_83_class;
+	case 182:
+		return &Timeline_81_class;
+	case 194:
+		return &Timeline_88_class;
+	case 196:
+		return &Timeline_85_class;
+	case 201:
+		return &Timeline_92_class;
+	case 206:
+		return &Timeline_94_class;
+	case 211:
+		return &Timeline_97_class;
+	case 216:
+		return &Timeline_101_class;
+	case 219:
+		return &Timeline_107_class;
+	case 221:
+		return &Timeline_105_class;
+	case 222:
+		return &Timeline_104_class;
+	case 223:
+		return &Timeline_100_class;
+	case 237:
+		return &Timeline_110_class;
+	case 243:
+		return &Timeline_115_class;
+	case 255:
+		return &Timeline_118_class;
+	case 281:
+		return &Timeline_124_class;
+	case 288:
+		return &Timeline_122_class;
+	case 291:
+		return &__91_class;
+	case 300:
+		return &Timeline_132_class;
+	case 313:
+		return &Timeline_139_class;
+	case 322:
+		return &Timeline_144_class;
+	case 325:
+		return &__90_class;
+	case 336:
+		return &Timeline_155_class;
+	case 343:
+		return &Timeline_150_class;
+	case 347:
+		return &__160_class;
+	case 352:
+		return &__163_class;
+	case 353:
+		return &__162_class;
+	case 354:
+		return &Timeline_165_class;
+	case 376:
+		return &__166_class;
+	case 379:
+		return &__167_class;
+	case 395:
+		return &__174_class;
+	case 398:
+		return &Timeline_176_class;
+	case 399:
+		return &Timeline_178_class;
+	case 404:
+		return &Timeline_179_class;
+	case 413:
+		return &Timeline_180_class;
+	case 417:
+		return &Timeline_185_class;
+	case 418:
+		return &Timeline_186_class;
+	case 423:
+		return &Timeline_187_class;
+	case 426:
+		return &Timeline_177_class;
+	case 427:
+		return &__164_class;
+	case 433:
+		return &Timeline_192_class;
+	case 434:
+		return &Timeline_193_class;
+	case 436:
+		return &Timeline_159_class;
+	case 449:
+		return &Timeline_196_class;
+	case 452:
+		return &Timeline_198_class;
+	case 461:
+		return &Timeline_200_class;
+	case 462:
+		return &__194_class;
+	case 469:
+		return &Timeline_205_class;
+	case 474:
+		return &Timeline_204_class;
+	case 479:
+		return &Timeline_210_class;
+	case 480:
+		return &Timeline_203_class;
+	case 484:
+		return &Timeline_213_class;
+	case 487:
+		return &Timeline_215_class;
+	case 494:
+		return &Timeline_212_class;
+	case 495:
+		return &Timeline_220_class;
+	case 496:
+		return &__211_class;
+	case 500:
+		return &Timeline_221_class;
+	case 511:
+		return &Timeline_224_class;
+	case 530:
+		return &Timeline_236_class;
+	case 536:
+		return &Timeline_239_class;
+	case 537:
+		return &Timeline_237_class;
+	case 539:
+		return &__223_class;
+	case 563:
+		return &Timeline_247_class;
+	case 574:
+		return &Timeline_240_class;
+	case 576:
+		return &Timeline_253_class;
+	case 579:
+		return &Timeline_257_class;
+	case 580:
+		return &__255_class;
+	case 585:
+		return &Timeline_260_class;
+	case 587:
+		return &__258_class;
+	case 588:
+		return &Timeline_254_class;
+	case 590:
+		return &scpt__261_class;
+	case 592:
+		return &Timeline_262_class;
+	case 594:
+		return &Timeline_263_class;
+	case 596:
+		return &Timeline_264_class;
+	case 598:
+		return &Timeline_265_class;
+	case 600:
+		return &Timeline_266_class;
+	case 602:
+		return &Timeline_267_class;
+	case 604:
+		return &scpt__268_class;
+	case 606:
+		return &scpt__269_class;
+	case 607:
+		return &scpt__270_class;
+	case 612:
+		return &Timeline_272_class;
+	case 616:
+		return &Timeline_274_class;
+	case 623:
+		return &Timeline_275_class;
+	case 625:
+		return &Timeline_273_class;
+	case 632:
+		return &Timeline_282_class;
+	case 651:
+		return &Timeline_291_class;
+	case 652:
+		return &Timeline_290_class;
+	case 665:
+		return &Timeline_294_class;
+	case 675:
+		return &Timeline_299_class;
+	case 684:
+		return &Timeline_304_class;
+	case 695:
+		return &Timeline_310_class;
+	case 711:
+		return &Timeline_271_class;
+	case 718:
+		return &Timeline_323_class;
+	case 725:
+		return &Timeline_322_class;
+	case 728:
+		return &Timeline_324_class;
+	case 733:
+		return &Timeline_325_class;
+	case 749:
+		return &Timeline_328_class;
+	case 762:
+		return &Timeline_332_class;
+	case 783:
+		return &Timeline_334_class;
+	case 823:
+		return &Timeline_337_class;
+	case 866:
+		return &Timeline_340_class;
+	case 872:
+		return &Timeline_342_class;
+	case 875:
+		return &Timeline_343_class;
+	case 876:
+		return &Timeline_344_class;
+	case 878:
+		return &Timeline_345_class;
+	case 879:
+		return &Timeline_338_class;
+	case 881:
+		return &all_60_class;
+		;
+	}
+	return NULL;
+	return NULL;
+}
+
 As3List *SwfSymbols_linked(void)
 {
 	return LIST(any_class(&title_class));
@@ -758,6 +1073,7 @@ static void SwfSymbols_static_block(void)
 {
 	SwfTimeline_symbolId = any_fn(NULL, (void *)SwfSymbols_idOf);
 	SwfTimeline_symbolCreate = any_fn(NULL, (void *)SwfSymbols_create);
+	SwfTimeline_symbolClass = any_fn(NULL, (void *)SwfSymbols_classOf);
 	Sprite_swfAttach = any_fn(NULL, (void *)SwfTimeline_attach);
 }
 

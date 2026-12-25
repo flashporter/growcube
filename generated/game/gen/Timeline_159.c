@@ -17,26 +17,36 @@ static As3DynSite _dx13; /* a dynamic access's site */
 
 static const GameVT Timeline_159_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -55,28 +65,40 @@ static const As3GcRef Timeline_159_gcRefs[] = {
 	{(uint16_t)offsetof(Timeline_159, _parent), 0},
 	{(uint16_t)offsetof(Timeline_159, loadedBy), 0},
 	{(uint16_t)offsetof(Timeline_159, blendMode), 0},
-	{(uint16_t)offsetof(Timeline_159, filters), 0},
+	{(uint16_t)offsetof(Timeline_159, ownFilters), 0},
 	{(uint16_t)offsetof(Timeline_159, scrollRect), 0},
 	{(uint16_t)offsetof(Timeline_159, opaqueBackground), 1},
 	{(uint16_t)offsetof(Timeline_159, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Timeline_159, scale9Grid), 0},
 	{(uint16_t)offsetof(Timeline_159, _clipBd), 0},
 	{(uint16_t)offsetof(Timeline_159, _filterBd), 0},
+	{(uint16_t)offsetof(Timeline_159, _filterSrcBd), 0},
+	{(uint16_t)offsetof(Timeline_159, _filterLocBd), 0},
 	{(uint16_t)offsetof(Timeline_159, _cacheBd), 0},
 	{(uint16_t)offsetof(Timeline_159, _ct), 0},
+	{(uint16_t)offsetof(Timeline_159, _hitBox), 0},
+	{(uint16_t)offsetof(Timeline_159, holder), 0},
 	{(uint16_t)offsetof(Timeline_159, focusRect), 1},
 	{(uint16_t)offsetof(Timeline_159, contextMenu), 1},
+	{(uint16_t)offsetof(Timeline_159, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(Timeline_159, _children), 0},
+	{(uint16_t)offsetof(Timeline_159, _outline), 0},
+	{(uint16_t)offsetof(Timeline_159, _still), 0},
 	{(uint16_t)offsetof(Timeline_159, hitArea), 0},
-	{(uint16_t)offsetof(Timeline_159, soundTransform), 1},
+	{(uint16_t)offsetof(Timeline_159, _soundTransform), 0},
 	{(uint16_t)offsetof(Timeline_159, _graphics), 0},
+	{(uint16_t)offsetof(Timeline_159, _dropTarget), 0},
 	{(uint16_t)offsetof(Timeline_159, _swfShow), 1},
 	{(uint16_t)offsetof(Timeline_159, _swfDraw), 1},
 	{(uint16_t)offsetof(Timeline_159, _labelNames), 0},
 	{(uint16_t)offsetof(Timeline_159, _labelFrames), 0},
+	{(uint16_t)offsetof(Timeline_159, _labelNow), 0},
 	{(uint16_t)offsetof(Timeline_159, _scripts), 1},
-	{(uint16_t)offsetof(Timeline_159, currentScene), 1},
-	{(uint16_t)offsetof(Timeline_159, scenes), 0},
+	{(uint16_t)offsetof(Timeline_159, _sceneNames), 0},
+	{(uint16_t)offsetof(Timeline_159, _swfDrop), 1},
+	{(uint16_t)offsetof(Timeline_159, _swfStream), 0},
+	{(uint16_t)offsetof(Timeline_159, _scenes), 0},
+	{(uint16_t)offsetof(Timeline_159, _sceneFrom), 0},
 	{(uint16_t)offsetof(Timeline_159, kubi), 0},
 	{(uint16_t)offsetof(Timeline_159, ball1), 0},
 	{(uint16_t)offsetof(Timeline_159, mi), 0},
@@ -94,7 +116,8 @@ const As3Class Timeline_159_class = {
 	"Timeline_159", &MovieClip_class, (void *(*)(void))Timeline_159_new,
 	.gvt = &Timeline_159_gvt,
 	.gcRefs = Timeline_159_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 55,
+	.qualified = "grow_cube_v2_fla::Timeline_159",
 };
 
 Timeline_159 *Timeline_159_new(void)
@@ -197,10 +220,10 @@ Any Timeline_159_frame59(Timeline_159 *self)
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
 		if (as3_streq(self->name, "t7")) {
-			AS3_NN(MovieClip *, self->ball2)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball2)->visible, offsetof(MovieClip, visible), false);
 		} else if (as3_streq(self->name, "t4")) {
-			AS3_NN(MovieClip *, self->ball1)->visible = false;
-			AS3_NN(MovieClip *, self->ball2)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball1)->visible, offsetof(MovieClip, visible), false);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball2)->visible, offsetof(MovieClip, visible), false);
 		}
 	}
 	return ANY_UNDEF;
@@ -211,10 +234,10 @@ Any Timeline_159_frame65(Timeline_159 *self)
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
 		if (as3_streq(self->name, "t7")) {
-			AS3_NN(MovieClip *, self->ball1)->visible = false;
-			AS3_NN(MovieClip *, self->ball2)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball1)->visible, offsetof(MovieClip, visible), false);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball2)->visible, offsetof(MovieClip, visible), false);
 		} else if (as3_streq(self->name, "t4")) {
-			AS3_NN(MovieClip *, self->ball2)->visible = true;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball2)->visible, offsetof(MovieClip, visible), true);
 		}
 	}
 	return ANY_UNDEF;
@@ -225,11 +248,11 @@ Any Timeline_159_frame90(Timeline_159 *self)
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
 		if (as3_streq(self->name, "t7")) {
-			AS3_NN(MovieClip *, self->ball1)->visible = false;
-			AS3_NN(MovieClip *, self->ball3)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball1)->visible, offsetof(MovieClip, visible), false);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball3)->visible, offsetof(MovieClip, visible), false);
 		} else if (as3_streq(self->name, "t4")) {
-			AS3_NN(MovieClip *, self->ball3)->visible = true;
-			AS3_NN(MovieClip *, self->ball1)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball3)->visible, offsetof(MovieClip, visible), true);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball1)->visible, offsetof(MovieClip, visible), false);
 		}
 	}
 	return ANY_UNDEF;
@@ -240,11 +263,11 @@ Any Timeline_159_frame91(Timeline_159 *self)
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
 		if (as3_streq(self->name, "t7")) {
-			AS3_NN(MovieClip *, self->ball1)->visible = false;
-			AS3_NN(MovieClip *, self->ball3)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball1)->visible, offsetof(MovieClip, visible), false);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball3)->visible, offsetof(MovieClip, visible), false);
 		} else if (as3_streq(self->name, "t4")) {
-			AS3_NN(MovieClip *, self->ball3)->visible = true;
-			AS3_NN(MovieClip *, self->ball1)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball3)->visible, offsetof(MovieClip, visible), true);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball1)->visible, offsetof(MovieClip, visible), false);
 		}
 	}
 	return ANY_UNDEF;

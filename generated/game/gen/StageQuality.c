@@ -14,6 +14,7 @@ const As3Class StageQuality_class = {
 	"StageQuality", NULL, (void *(*)(void))StageQuality_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::StageQuality",
 };
 
 StageQuality *StageQuality_new(void)
