@@ -13,7 +13,7 @@ static bool not_above(const MainTimeline *root, DisplayObject *c)
 		(as3_is(c, &SwfShape_class) && DisplayObject_get_width(c) > 1000);
 }
 
-/* as2c-base: 97596e6fbfef */
+/* as2c-base: 70f9a2643b66 */
 void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData *target, Matrix *m, ColorTransform *ct, int32_t from, int32_t to)
 {
 	int32_t depth = 0;
@@ -24,7 +24,7 @@ void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData
 	Matrix *nm = NULL;
 	ColorTransform *nct = NULL;
 	AS3_SELF(self);
-	if ((from >= to) || ((int64_t)from >= (int64_t)(AS3_NN(As3List *, self->_children)->length))) {
+	if ((from >= to) || ((int64_t)from >= (int64_t)(List_length(AS3_NN(As3List *, self->_children))))) {
 		return;
 	}
 	bool isRoot = !Growcube_below && as3_is(self, &MainTimeline_class);
@@ -36,9 +36,9 @@ void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData
 	cm = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_renderScratchM(depth));
 	cct = ((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), DisplayObject_renderScratchCT(depth));
 	DisplayObject__rDepth = (int32_t)(uint32_t)(((int64_t)depth + 1));
-	for (i = from; (i < to) && ((int64_t)i < (int64_t)(AS3_NN(As3List *, self->_children)->length)); i++) {
+	for (i = from; (i < to) && ((int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->_children)))); i++) {
 		c = AS3_ITEM_TO(DisplayObject *, List_get(self->_children, i), List_getObj(self->_children, i), &DisplayObject_class);
-		if ((!(AS3_NN(DisplayObject *, c)->visible) || (AS3_NN(DisplayObject *, c)->alpha <= 0)) || DisplayObject_isMaskObject((DisplayObject *)c)) {
+		if ((!DisplayObject_asMask && (!AS3_NN(DisplayObject *, c)->visible || DisplayObject_get_alpha(c) <= 0)) || DisplayObject_isMaskObject(c)) {
 			continue;
 		}
 		if (isRoot && not_above((MainTimeline *)self, c)) {
@@ -46,7 +46,7 @@ void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData
 		}
 		/* an object that is another's mask is not drawn itself (Flash) */
 		nm = DisplayObject_matrixInTo((DisplayObject *)c, m, cm);
-		nct = DisplayObject_childCTTo((DisplayObject *)c, ct, cct);
+		nct = DisplayObject_asMask ? NULL : DisplayObject_childCTTo(c, ct, cct);
 		bool cube = isRoot && as3_is(c, &all_60_class);
 		if (cube) {
 			Depth_begin((DisplayObjectContainer *)c, nm);
@@ -54,10 +54,17 @@ void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData
 		if (deep) {
 			Depth_child(self, i);
 		}
+		bool own = !(isnan((Number)(AS3_NN(DisplayObject *, c)->stereoDepth)));
+		int32_t was = (own ? NativePicture_stereoEnter((Number)(AS3_NN(DisplayObject *, c)->stereoDepth)) : 0);
 		if ((AS3_NN(DisplayObject *, c)->scrollRect != NULL) || (DisplayObject_get_mask(c) != NULL)) {
 			DisplayObject_renderClipped((DisplayObject *)c, target, nm, nct);
-		} else {
+		} else if (List_length(AS3_NN(As3List *, AS3_NN(DisplayObject *, c)->ownFilters)) > 0) {
+			DisplayObject_renderFiltered((DisplayObject *)c, target, nm, nct);
+		} else if (as3_streq(AS3_NN(DisplayObject *, c)->blendMode, "normal") || !DisplayObject_renderBlended(c, target, nm, nct)) {
 			V_DisplayObject_renderTree(c, target, nm, nct);
+		}
+		if (own) {
+			NativePicture_stereoLeave(was);
 		}
 		if (cube) {
 			Depth_end();

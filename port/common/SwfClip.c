@@ -2,7 +2,7 @@
 #include "growcube_port.h"
 
 /* MovieClip.renderTree: true when the clip has drawn its children (some as pictures) */
-/* as2c-base: 6e6cbc44c3f8 */
+/* as2c-base: 0eebb6ca34c5 */
 bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
 	int32_t n = 0;
@@ -41,14 +41,15 @@ bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *
 	}
 	/* More or fewer children (the game adds and takes people and effects at the end): the runs keep what they are, */
 	/* a run whose children are other ones has another key and is made again by itself */
-	while ((int64_t)(AS3_NN(As3List *, self->_chunks)->length) < (int64_t)count) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->_chunks))) < (int64_t)count) {
 		List_push(AS3_NN(As3List *, self->_chunks), any_obj(SwfChunk_new()));
 	}
-	while ((int64_t)(AS3_NN(As3List *, self->_chunks)->length) > (int64_t)count) {
+	while ((int64_t)(List_length(AS3_NN(As3List *, self->_chunks))) > (int64_t)count) {
 		List_pop(AS3_NN(As3List *, self->_chunks));
 	}
+	DisplayObject_keepsLayers((DisplayObject *)self->_target);
 	above = DisplayObject_blendFromAbove;
-	if (!as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "normal") && !as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "layer")) {
+	if ((!as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "normal") && !as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "layer")) && ((void *)DisplayObject_blendDone != (void *)self->_target)) {
 		DisplayObject_blendFromAbove = AS3_NN(Sprite *, self->_target)->blendMode;
 	}
 	mx = (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__scratchMx));
