@@ -421,7 +421,7 @@ static bool Depth_drawCube(SwfClip *self, BitmapData *target, Matrix *m, ColorTr
 	for (int k = 0; k < rows; k++) {
 		const Row *r = &row[k];
 		SwfChunk *chunk = r->chunk >= 0 ? (SwfChunk *)List_getObj(self->_chunks, r->chunk) : NULL;
-		if (chunk == NULL || !SwfClip_picture(self, chunk, r->from, r->to, sx, sy)) {
+		if (chunk == NULL || !SwfClip_picture(self, chunk, r->from, r->to, sx, sy, false)) { /* (false: never at half its size, the cube stays as sharp as it was) */
 			DisplayObjectContainer_renderRange(all, target, m, ct, r->from, r->to); /* (each with Depth_child) */
 			continue;
 		}
@@ -430,7 +430,8 @@ static bool Depth_drawCube(SwfClip *self, BitmapData *target, Matrix *m, ColorTr
 		} else if (on) {
 			box_surface((float)(r->i1 + 1), (float)(r->j1 + 1), (float)r->k + high[r->i][r->j][r->k]);
 		}
-		to = (Matrix){m->a / sx, m->b / sx, m->c / sy, m->d / sy, m->a * chunk->ox + m->c * chunk->oy + m->tx, m->b * chunk->ox + m->d * chunk->oy + m->ty};
+		const Number px = sx * chunk->less, py = sy * chunk->less;
+		to = (Matrix){m->a / px, m->b / px, m->c / py, m->d / py, m->a * chunk->ox + m->c * chunk->oy + m->tx, m->b * chunk->ox + m->d * chunk->oy + m->ty};
 		BitmapData_draw(target, chunk->picture, &to, ct, DisplayObject_drawBlend((DisplayObject *)all), NULL, true);
 	}
 	return true;

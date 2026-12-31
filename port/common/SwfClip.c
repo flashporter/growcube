@@ -2,7 +2,7 @@
 #include "growcube_port.h"
 
 /* MovieClip.renderTree: true when the clip has drawn its children (some as pictures) */
-/* as2c-base: 0eebb6ca34c5 */
+/* as2c-base: b216f9e51a4b */
 bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *ct)
 {
 	int32_t n = 0;
@@ -57,15 +57,15 @@ bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *
 		chunk = AS3_ITEM_TO(SwfChunk *, List_get(self->_chunks, k), List_getObj(self->_chunks, k), &SwfChunk_class);
 		from = AS3_INT(((Number)k * SwfClip_CHUNK));
 		to = AS3_INT(Math_min(n, (Number)(((int64_t)from + SwfClip_CHUNK))));
-		if (!(SwfClip_picture((SwfClip *)self, chunk, from, to, sx, sy))) {
+		if (!(SwfClip_picture((SwfClip *)self, chunk, from, to, sx, sy, (target == DisplayObject_layerTarget)))) {
 			DisplayObjectContainer_renderRange((DisplayObjectContainer *)self->_target, target, m, ct, from, to);
 			continue;
 		}
 		/* the picture, at the clip's place: its pixels are sx, sy to a unit of the clip's space */
-		mx->a = ((Number)m->a / sx);
-		mx->b = ((Number)m->b / sx);
-		mx->c = ((Number)m->c / sy);
-		mx->d = ((Number)m->d / sy);
+		mx->a = ((Number)m->a / ((sx * AS3_NN(SwfChunk *, chunk)->less)));
+		mx->b = ((Number)m->b / ((sx * AS3_NN(SwfChunk *, chunk)->less)));
+		mx->c = ((Number)m->c / ((sy * AS3_NN(SwfChunk *, chunk)->less)));
+		mx->d = ((Number)m->d / ((sy * AS3_NN(SwfChunk *, chunk)->less)));
 		mx->tx = (((m->a * AS3_NN(SwfChunk *, chunk)->ox) + (m->c * AS3_NN(SwfChunk *, chunk)->oy)) + m->tx);
 		mx->ty = (((m->b * AS3_NN(SwfChunk *, chunk)->ox) + (m->d * AS3_NN(SwfChunk *, chunk)->oy)) + m->ty);
 		_t1 = (const BitmapData *)AS3_NN(SwfChunk *, chunk)->picture, _t2 = (const Matrix *)mx, _t3 = (const ColorTransform *)ct, _t4 = DisplayObject_drawBlend((DisplayObject *)self->_target), BitmapData_draw((BitmapData *)target, _t1, _t2, _t3, _t4, NULL, true);
