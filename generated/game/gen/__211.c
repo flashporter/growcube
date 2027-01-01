@@ -228,7 +228,7 @@ Any __211_frame39(__211 *self)
 	AS3_SELF(self);
 	MovieClip_stop((MovieClip *)self);
 	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx14, NULL, any_obj(_t1), "max_i", any_add(dyn_get_site(&_dx13, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "max_i"), any_num(1)));
-	if (any_to_num(dyn_get_site(&_dx15, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone")) > 0) {
+	if (dyn_num_site(&_dx15, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone") > 0) {
 		dyn_callv_site(&_dx18, NULL, dyn_get_site(&_dx17, NULL, dyn_get_site(&_dx16, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "hone"), "gotoAndPlay", 1, (Any[]){any_str("taki")});
 	} else {
 		dyn_callv_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "play", 0, NULL);

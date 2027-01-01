@@ -150,7 +150,7 @@ Any Timeline_262_frame1(Timeline_262 *self)
 Any Timeline_262_frame8(Timeline_262 *self)
 {
 	AS3_SELF(self);
-	if (any_to_num(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone")) <= 2) {
+	if (dyn_num_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone") <= 2) {
 		dyn_callv_site(&_dx5, NULL, dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class))), "hone"), "p1"), "play", 0, NULL);
 		MovieClip_prevFrame((MovieClip *)self);
 	} else if ((any_eq(dyn_get_site(&_dx6, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone"), any_num(3)) && any_eq(dyn_get_site(&_dx7, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone_rakka"), any_num(1))) && any_eq(dyn_get_site(&_dx8, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "ikikaeri"), any_num(0))) {

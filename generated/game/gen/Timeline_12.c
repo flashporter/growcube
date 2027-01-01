@@ -158,10 +158,10 @@ void Timeline_12_click_F(Timeline_12 *self, Any param1)
 	dyn_set_site(&_dx7, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban", any_obj(List_new()));
 	dyn_callv_site(&_dx9, NULL, dyn_get_site(&_dx8, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "maku"), "gotoAndPlay", 1, (Any[]){any_str("retry")});
 	dyn_callv_site(&_dx12, NULL, dyn_get_site(&_dx11, NULL, dyn_get_site(&_dx10, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "footer"), "f_skip"), "gotoAndStop", 1, (Any[]){any_str("off")});
-	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = any_to_num(dyn_get_site(&_dx13, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org"));
+	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = dyn_num_site(&_dx13, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org");
 	_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx15, NULL, any_obj(_t2), "fps_i", dyn_get_site(&_dx14, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org"));
 	_loc2_ = 1;
-	while (_t3 = _loc2_, (_t3 <= any_to_num(dyn_get_site(&_dx16, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
+	while (_t3 = _loc2_, (_t3 <= dyn_num_site(&_dx16, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
 		if (any_eq((_t4 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t5 = AS3_CAT("ppp", as3_num_str(_loc2_)), dyn_index_in(NULL, any_obj(_t4), any_str(_t5))), any_num(1))) {
 			dyn_callv_site(&_dx18, NULL, (_t6 = dyn_get_site(&_dx17, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel"), _t7 = AS3_CAT("p", as3_num_str(_loc2_)), dyn_index_in(NULL, _t6, any_str(_t7))), "gotoAndStop", 1, (Any[]){any_str("kinshi")});
 		}

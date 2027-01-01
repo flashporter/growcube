@@ -199,9 +199,9 @@ Any Timeline_4_all_mc_stop_F(Timeline_4 *self)
 	uint32_t _t5;
 	AS3_SELF(self);
 	self->i = 0;
-	while (_t1 = self->i, (_t1 < any_to_num(dyn_get_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "mc_array"), "length")))) {
-		if (!any_is_null((_t2 = dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "mc_array"), _t3 = self->i, dyn_index_in(NULL, _t2, any_num(_t3))))) {
-			dyn_callv_site(&_dx5, NULL, (_t4 = dyn_get_site(&_dx4, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "mc_array"), _t5 = self->i, dyn_index_in(NULL, _t4, any_num(_t5))), "stop", 0, NULL);
+	while (_t1 = self->i, (_t1 < dyn_length_num(&_dx2, NULL, dyn_get_site(&_dx1, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "mc_array")))) {
+		if (!any_is_null((_t2 = dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "mc_array"), _t3 = self->i, dyn_index_n(NULL, _t2, _t3)))) {
+			dyn_callv_site(&_dx5, NULL, (_t4 = dyn_get_site(&_dx4, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "mc_array"), _t5 = self->i, dyn_index_n(NULL, _t4, _t5)), "stop", 0, NULL);
 		}
 		++self->i;
 	}
@@ -286,7 +286,7 @@ Any Timeline_4_frame25(Timeline_4 *self)
 		dyn_callv_site(&_dx62, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "tweet_on_F", 1, (Any[]){any_str("hikaeme")});
 		dyn_callv_site(&_dx65, NULL, dyn_get_site(&_dx64, NULL, dyn_get_site(&_dx63, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "footer"), "f_medal"), "gotoAndStop", 1, (Any[]){any_str("on_stay")});
 		self->i = 1;
-		while (_t1 = self->i, (_t1 <= any_to_num(dyn_get_site(&_dx66, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
+		while (_t1 = self->i, (_t1 <= dyn_num_site(&_dx66, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
 			if (any_eq((_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t3 = AS3_CAT("ppp", as3_num_str(self->i)), dyn_index_in(NULL, any_obj(_t2), any_str(_t3))), any_num(1))) {
 				dyn_callv_site(&_dx68, NULL, (_t4 = dyn_get_site(&_dx67, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel"), _t5 = AS3_CAT("p", as3_num_str(self->i)), dyn_index_in(NULL, _t4, any_str(_t5))), "gotoAndStop", 1, (Any[]){any_str("on_stay")});
 			}

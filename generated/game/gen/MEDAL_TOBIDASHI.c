@@ -151,11 +151,11 @@ void MEDAL_TOBIDASHI_enter_F(MEDAL_TOBIDASHI *self, Any param1)
 	AS3_STORE_WB_ANY(self->scale_i, any_num((any_to_num(self->scale_i) * any_to_num(self->scale_k))));
 	_t1 = self, as3_shown_num(&AS3_NN(MEDAL_TOBIDASHI *, _t1)->scaleX, offsetof(MEDAL_TOBIDASHI, scaleX), (as3_shown_num(&self->scaleY, offsetof(MEDAL_TOBIDASHI, scaleY), any_to_num(self->scale_i))));
 	if ((any_to_num(self->dy) > 0) && any_eq(self->chouhuku, any_num(0))) {
-		if (_t2 = self->y, (_t2 > any_to_num(dyn_get_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self))), &MovieClip_class))), "s3"), "y")))) {
+		if (_t2 = self->y, (_t2 > dyn_num_site(&_dx2, NULL, dyn_get_site(&_dx1, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self))), &MovieClip_class))), "s3"), "y"))) {
 			AS3_STORE_WB_ANY(self->kesu_k, any_num(0));
-		} else if (_t3 = self->y, (_t3 > any_to_num(dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self))), &MovieClip_class))), "s2"), "y")))) {
+		} else if (_t3 = self->y, (_t3 > dyn_num_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self))), &MovieClip_class))), "s2"), "y"))) {
 			AS3_STORE_WB_ANY(self->kesu_k, any_num(2));
-		} else if (_t4 = self->y, (_t4 > any_to_num(dyn_get_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self))), &MovieClip_class))), "s1"), "y")))) {
+		} else if (_t4 = self->y, (_t4 > dyn_num_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self))), &MovieClip_class))), "s1"), "y"))) {
 			AS3_STORE_WB_ANY(self->kesu_k, any_num(5));
 		}
 		_t5 = self, AS3_STORE_WB_ANY(AS3_NN(MEDAL_TOBIDASHI *, _t5)->kkk, any_num(as3_floor((Math_random() * any_to_num(self->kesu_k)))));

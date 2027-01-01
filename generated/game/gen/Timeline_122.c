@@ -164,7 +164,7 @@ Any Timeline_122_frame1(Timeline_122 *self)
 		if (!as3_streq(AS3_NN(MovieClip *, ((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)DisplayObject_get_parent((DisplayObject *)self))), &MovieClip_class)))->name, "hone")) {
 			if (!as3_streq(AS3_NN(MovieClip *, ((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class)))->name, "t7")) {
 				as3_shown_bool(&self->visible, offsetof(Timeline_122, visible), false);
-			} else if ((any_to_num(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m1")) >= 4) && any_eq(dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "teashi_ok"), any_num(1))) {
+			} else if ((dyn_num_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m1") >= 4) && any_eq(dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "teashi_ok"), any_num(1))) {
 				dyn_set_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, dyn_get_site(&_dx4, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "hone"), "p1"), "kubi"), "visible", any_bool(false));
 			} else {
 				as3_shown_bool(&self->visible, offsetof(Timeline_122, visible), false);
@@ -180,9 +180,9 @@ Any Timeline_122_frame6(Timeline_122 *self)
 	MovieClip *_t2;
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
-		if (any_to_num(dyn_get_site(&_dx9, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m3")) < any_to_num(dyn_get_site(&_dx10, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m3max"))) {
-			_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx11, NULL, any_obj(_t1), "m3", any_num(((+(any_to_num(dyn_get_site(&_dx11, NULL, any_obj(_t1), "m3")))) + 1)));
-			_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx12, NULL, any_obj(_t2), "max_i", any_num(((+(any_to_num(dyn_get_site(&_dx12, NULL, any_obj(_t2), "max_i")))) + 1)));
+		if (dyn_num_site(&_dx9, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m3") < dyn_num_site(&_dx10, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m3max")) {
+			_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx11, NULL, any_obj(_t1), "m3", any_num(((+(dyn_num_site(&_dx11, NULL, any_obj(_t1), "m3"))) + 1)));
+			_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx12, NULL, any_obj(_t2), "max_i", any_num(((+(dyn_num_site(&_dx12, NULL, any_obj(_t2), "max_i"))) + 1)));
 		}
 	}
 	return ANY_UNDEF;

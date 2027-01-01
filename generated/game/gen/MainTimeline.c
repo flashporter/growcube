@@ -289,9 +289,9 @@ Any MainTimeline_shoki_all_F(MainTimeline *self)
 Any MainTimeline_BGM_change(MainTimeline *self)
 {
 	AS3_SELF(self);
-	if (any_to_num(dyn_get_site(&_dx10, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "lv_count")) > 27) {
+	if (dyn_num_site(&_dx10, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "lv_count") > 27) {
 		dyn_callv_site(&_dx11, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "bgm_F", 1, (Any[]){any_str("lv3")});
-	} else if (any_to_num(dyn_get_site(&_dx12, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "lv_count")) > 6) {
+	} else if (dyn_num_site(&_dx12, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "lv_count") > 6) {
 		dyn_callv_site(&_dx13, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "bgm_F", 1, (Any[]){any_str("lv2")});
 	}
 	return ANY_UNDEF;
@@ -387,7 +387,7 @@ Any MainTimeline_skip_stop_F(MainTimeline *self)
 	MovieClip *_t2;
 	AS3_SELF(self);
 	dyn_callv_site(&_dx16, NULL, dyn_get_site(&_dx15, NULL, dyn_get_site(&_dx14, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "footer"), "f_skip"), "gotoAndStop", 1, (Any[]){any_str("off")});
-	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = any_to_num(dyn_get_site(&_dx17, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org"));
+	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = dyn_num_site(&_dx17, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org");
 	_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx19, NULL, any_obj(_t2), "fps_i", dyn_get_site(&_dx18, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org"));
 	return ANY_UNDEF;
 }
@@ -461,12 +461,12 @@ Any MainTimeline_frame12(MainTimeline *self)
 	AS3_SELF(self);
 	AS3_STORE_WB_ANY(self->how_to_on, any_num(0));
 	self->i = 1;
-	while (_t1 = self->i, (_t1 <= any_to_num(dyn_get_site(&_dx20, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
+	while (_t1 = self->i, (_t1 <= dyn_num_site(&_dx20, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
 		dyn_index_set_in(NULL, any_obj(self), any_str(AS3_CAT("ppp", as3_num_str(self->i))), any_num(1));
 		++self->i;
 	}
 	self->i = 1;
-	while (_t2 = self->i, (_t2 <= any_to_num(dyn_get_site(&_dx21, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
+	while (_t2 = self->i, (_t2 <= dyn_num_site(&_dx21, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
 		dyn_index_set_in(NULL, any_obj(self), any_str(AS3_CAT("m", as3_num_str(self->i))), any_num(1));
 		++self->i;
 	}

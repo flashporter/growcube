@@ -144,7 +144,7 @@ Any LEVEL_UP_frame12(LEVEL_UP *self)
 	MovieClip *_t1;
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
-		_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx1, NULL, any_obj(_t1), "lv_count", any_num(((+(any_to_num(dyn_get_site(&_dx1, NULL, any_obj(_t1), "lv_count")))) + 1)));
+		_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx1, NULL, any_obj(_t1), "lv_count", any_num(((+(dyn_num_site(&_dx1, NULL, any_obj(_t1), "lv_count"))) + 1)));
 		dyn_callv_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "se_F", 1, (Any[]){any_str("lv_up")});
 	}
 	return ANY_UNDEF;

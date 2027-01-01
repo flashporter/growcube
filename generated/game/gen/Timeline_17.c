@@ -131,7 +131,7 @@ void Timeline_17_skip_on_F(Timeline_17 *self, Any param1)
 	Stage *_t1;
 	AS3_SELF(self);
 	dyn_callv_site(&_dx1, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "se_F", 1, (Any[]){any_str("f_push")});
-	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = any_to_num(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_fff"));
+	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = dyn_num_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_fff");
 	V_EventDispatcher_removeEventListener(self->skip_btn, MouseEvent_CLICK, any_fn(self, (void *)Timeline_17_skip_on_F), false);
 	MovieClip_gotoAndStop((MovieClip *)self, any_str("on_push"), NULL);
 }
@@ -141,7 +141,7 @@ void Timeline_17_skip_off_F(Timeline_17 *self, Any param1)
 	Stage *_t1;
 	AS3_SELF(self);
 	dyn_callv_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "se_F", 1, (Any[]){any_str("f_push")});
-	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = any_to_num(dyn_get_site(&_dx4, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org"));
+	_t1 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t1)->frameRate = dyn_num_site(&_dx4, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org");
 	V_EventDispatcher_removeEventListener(self->skip_push_btn, MouseEvent_CLICK, any_fn(self, (void *)Timeline_17_skip_off_F), false);
 	MovieClip_gotoAndStop((MovieClip *)self, any_str("on"), NULL);
 }

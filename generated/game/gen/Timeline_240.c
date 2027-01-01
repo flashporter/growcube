@@ -271,7 +271,7 @@ Any Timeline_240_frame131(Timeline_240 *self)
 	MovieClip *_t1;
 	AS3_SELF(self);
 	dyn_set_site(&_dx25, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hashi", any_num(4));
-	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx26, NULL, any_obj(_t1), "m5", any_num(((+(any_to_num(dyn_get_site(&_dx26, NULL, any_obj(_t1), "m5")))) - 1)));
+	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx26, NULL, any_obj(_t1), "m5", any_num(((+(dyn_num_site(&_dx26, NULL, any_obj(_t1), "m5"))) - 1)));
 	return ANY_UNDEF;
 }
 
@@ -319,7 +319,7 @@ Any Timeline_240_frame199(Timeline_240 *self)
 	MovieClip *_t1;
 	AS3_SELF(self);
 	dyn_set_site(&_dx39, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hashi", any_num(4));
-	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx40, NULL, any_obj(_t1), "m5", any_num(((+(any_to_num(dyn_get_site(&_dx40, NULL, any_obj(_t1), "m5")))) - 1)));
+	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx40, NULL, any_obj(_t1), "m5", any_num(((+(dyn_num_site(&_dx40, NULL, any_obj(_t1), "m5"))) - 1)));
 	return ANY_UNDEF;
 }
 

@@ -171,7 +171,7 @@ Any __91_frame8(__91 *self)
 {
 	MovieClip *_t1;
 	AS3_SELF(self);
-	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx2, NULL, any_obj(_t1), "hone", any_num(((+(any_to_num(dyn_get_site(&_dx2, NULL, any_obj(_t1), "hone")))) + 1)));
+	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx2, NULL, any_obj(_t1), "hone", any_num(((+(dyn_num_site(&_dx2, NULL, any_obj(_t1), "hone"))) + 1)));
 	MovieClip_stop((MovieClip *)self);
 	dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "junbanNext", 0, NULL);
 	return ANY_UNDEF;
@@ -181,7 +181,7 @@ Any __91_frame15(__91 *self)
 {
 	MovieClip *_t1;
 	AS3_SELF(self);
-	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx5, NULL, any_obj(_t1), "hone", any_num(((+(any_to_num(dyn_get_site(&_dx5, NULL, any_obj(_t1), "hone")))) + 1)));
+	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx5, NULL, any_obj(_t1), "hone", any_num(((+(dyn_num_site(&_dx5, NULL, any_obj(_t1), "hone"))) + 1)));
 	dyn_callv_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "junbanNext", 0, NULL);
 	MovieClip_stop((MovieClip *)self);
 	return ANY_UNDEF;
@@ -191,7 +191,7 @@ Any __91_frame22(__91 *self)
 {
 	MovieClip *_t1;
 	AS3_SELF(self);
-	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx8, NULL, any_obj(_t1), "hone", any_num(((+(any_to_num(dyn_get_site(&_dx8, NULL, any_obj(_t1), "hone")))) + 1)));
+	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx8, NULL, any_obj(_t1), "hone", any_num(((+(dyn_num_site(&_dx8, NULL, any_obj(_t1), "hone"))) + 1)));
 	dyn_callv_site(&_dx10, NULL, dyn_get_site(&_dx9, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "junbanNext", 0, NULL);
 	MovieClip_stop((MovieClip *)self);
 	return ANY_UNDEF;
@@ -261,8 +261,8 @@ Any __91_frame72(__91 *self)
 	MovieClip *_t2;
 	AS3_SELF(self);
 	if (any_eq(dyn_get_site(&_dx20, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "teashi_ok"), any_num(1))) {
-		_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx21, NULL, any_obj(_t1), "max_i", any_num(((+(any_to_num(dyn_get_site(&_dx21, NULL, any_obj(_t1), "max_i")))) + 1)));
-		_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx22, NULL, any_obj(_t2), "m1", any_num(((+(any_to_num(dyn_get_site(&_dx22, NULL, any_obj(_t2), "m1")))) + 1)));
+		_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx21, NULL, any_obj(_t1), "max_i", any_num(((+(dyn_num_site(&_dx21, NULL, any_obj(_t1), "max_i"))) + 1)));
+		_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx22, NULL, any_obj(_t2), "m1", any_num(((+(dyn_num_site(&_dx22, NULL, any_obj(_t2), "m1"))) + 1)));
 		MovieClip_play((MovieClip *)self->teashi);
 		if (any_eq(dyn_get_site(&_dx23, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "bane"), any_num(2))) {
 			dyn_callv_site(&_dx26, NULL, dyn_get_site(&_dx25, NULL, dyn_get_site(&_dx24, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "p8"), "gotoAndPlay", 1, (Any[]){any_str("huttobu")});

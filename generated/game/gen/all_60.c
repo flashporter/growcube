@@ -726,17 +726,17 @@ Any all_60_end(all_60 *self)
 	AS3_STORE_WB_ANY(self->kkk, any_num(((+(any_to_num(self->kkk))) + 1)));
 	dyn_callv_site(&_dx1, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "se_F", 1, (Any[]){any_str("p_over")});
 	_loc1_ = 1;
-	while (_t1 = _loc1_, (_t1 <= any_to_num(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
+	while (_t1 = _loc1_, (_t1 <= dyn_num_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
 		if (any_eq((_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t3 = AS3_CAT("ppp", as3_num_str(_loc1_)), dyn_index_in(NULL, any_obj(_t2), any_str(_t3))), any_num(1))) {
 			dyn_callv_site(&_dx4, NULL, (_t4 = dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel"), _t5 = AS3_CAT("p", as3_num_str(_loc1_)), dyn_index_in(NULL, _t4, any_str(_t5))), "gotoAndStop", 1, (Any[]){any_str("on_stay")});
 		}
 		_loc1_++;
 	}
 	dyn_callv_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "footer"), "f_skip"), "gotoAndStop", 1, (Any[]){any_str("off")});
-	_t6 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t6)->frameRate = any_to_num(dyn_get_site(&_dx8, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org"));
+	_t6 = DisplayObject_get_stage((DisplayObject *)self), AS3_NN(Stage *, _t6)->frameRate = dyn_num_site(&_dx8, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org");
 	_t7 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx10, NULL, any_obj(_t7), "fps_i", dyn_get_site(&_dx9, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "fps_org"));
 	dyn_set_site(&_dx11, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "grow_chu", any_num(0));
-	if (any_to_num(self->kkk) >= any_to_num(dyn_get_site(&_dx12, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
+	if (any_to_num(self->kkk) >= dyn_num_site(&_dx12, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")) {
 		if ((((((any_eq(dyn_get_site(&_dx13, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "max_i"), any_num(8)) && any_eq(dyn_get_site(&_dx14, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "tsubo_sechi"), any_num(1))) && any_eq(dyn_get_site(&_dx15, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "tsubo_ware"), any_num(0))) && any_eq(dyn_get_site(&_dx16, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m3"), any_num(1))) && any_eq(dyn_get_site(&_dx17, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m7"), any_num(6))) && any_eq(dyn_get_site(&_dx18, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m8"), any_num(2))) && any_eq(dyn_get_site(&_dx19, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m1"), any_num(5))) {
 			MovieClip_gotoAndPlay((MovieClip *)self, any_str("clear"), NULL);
 			dyn_set_site(&_dx20, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "cong_chu", any_num(1));
@@ -776,7 +776,7 @@ Any all_60_max_check(all_60 *self)
 	const char *_t7;
 	AS3_SELF(self);
 	_loc1_ = 1;
-	while (_t1 = _loc1_, (_t1 <= any_to_num(dyn_get_site(&_dx35, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
+	while (_t1 = _loc1_, (_t1 <= dyn_num_site(&_dx35, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
 		if (any_eq((_t2 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t3 = AS3_CAT("m", as3_num_str(_loc1_)), dyn_index_in(NULL, any_obj(_t2), any_str(_t3))), (_t4 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t5 = AS3_CAT("m", as3_num_str(_loc1_), "max"), dyn_index_in(NULL, any_obj(_t4), any_str(_t5))))) {
 			_t6 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t7 = AS3_CAT("m", as3_num_str(_loc1_)), dyn_index_set_in(NULL, any_obj(_t6), any_str(_t7), any_str("MAX"));
 		}

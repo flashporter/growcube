@@ -171,7 +171,7 @@ Any Timeline_254_frame8(Timeline_254 *self)
 			dyn_set_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m3", any_num(0));
 			MovieClip_gotoAndPlay((MovieClip *)self, any_str("no_spring"), NULL);
 		} else if (any_eq(dyn_get_site(&_dx4, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "bane"), any_num(1))) {
-			if (any_to_num(dyn_get_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m8")) < 2) {
+			if (dyn_num_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "m8") < 2) {
 				MovieClip_gotoAndStop((MovieClip *)self, any_str("non"), NULL);
 				dyn_callv_site(&_dx9, NULL, dyn_get_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "p8"), "b3"), "gotoAndPlay", 1, (Any[]){any_str("supo")});
 			} else {

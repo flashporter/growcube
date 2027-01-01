@@ -200,7 +200,7 @@ Any __164_frame54(__164 *self)
 	if (!any_eq(dyn_get_site(&_dx16, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "kick_first"), any_num(0))) {
 		dyn_callv_site(&_dx20, NULL, dyn_get_site(&_dx19, NULL, dyn_get_site(&_dx18, NULL, dyn_get_site(&_dx17, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "t7"), "kubi"), "gotoAndPlay", 1, (Any[]){any_str("kaeru")});
 	}
-	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx21, NULL, any_obj(_t1), "kick_first", any_num(((+(any_to_num(dyn_get_site(&_dx21, NULL, any_obj(_t1), "kick_first")))) + 1)));
+	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx21, NULL, any_obj(_t1), "kick_first", any_num(((+(dyn_num_site(&_dx21, NULL, any_obj(_t1), "kick_first"))) + 1)));
 	return ANY_UNDEF;
 }
 

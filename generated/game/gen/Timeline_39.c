@@ -179,7 +179,7 @@ void Timeline_39_click_F(Timeline_39 *self, Event *param1)
 	dyn_callv_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "footer"), "f_skip"), "gotoAndStop", 1, (Any[]){any_str("on")});
 	_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t2 = AS3_CAT("pp", self->name), dyn_index_set_in(NULL, any_obj(_t1), any_str(_t2), any_num(0));
 	dyn_set_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "d_name", any_str(self->name));
-	_t3 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx6, NULL, any_obj(_t3), "panel_zumi_i", any_num(((+(any_to_num(dyn_get_site(&_dx6, NULL, any_obj(_t3), "panel_zumi_i")))) + 1)));
+	_t3 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx6, NULL, any_obj(_t3), "panel_zumi_i", any_num(((+(dyn_num_site(&_dx6, NULL, any_obj(_t3), "panel_zumi_i"))) + 1)));
 	dyn_callv_site(&_dx8, NULL, dyn_get_site(&_dx7, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class))), "junban_array"), "push", 1, (Any[]){any_str(self->name)});
 	if (!as3_streq(self->name, "p9")) {
 		dyn_callv_site(&_dx10, NULL, dyn_get_site(&_dx9, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"), "push", 1, (Any[]){any_str(self->name)});
@@ -187,7 +187,7 @@ void Timeline_39_click_F(Timeline_39 *self, Event *param1)
 		dyn_set_site(&_dx11, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hobbit", any_num(1));
 	}
 	_loc2_ = 1;
-	while (_t4 = _loc2_, (_t4 <= any_to_num(dyn_get_site(&_dx12, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i")))) {
+	while (_t4 = _loc2_, (_t4 <= dyn_num_site(&_dx12, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "panel_i"))) {
 		if (any_eq((_t5 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t6 = AS3_CAT("ppp", as3_num_str(_loc2_)), dyn_index_in(NULL, any_obj(_t5), any_str(_t6))), any_num(1))) {
 			dyn_callv_site(&_dx13, NULL, (_t7 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class)), _t8 = AS3_CAT("p", as3_num_str(_loc2_)), dyn_index_in(NULL, any_obj(_t7), any_str(_t8))), "gotoAndStop", 1, (Any[]){any_str("kinshi")});
 		}
@@ -280,7 +280,7 @@ Any Timeline_39_frame60(Timeline_39 *self)
 		_t1 = self->junban_txt, TextField_set_text(_t1, (_t2 = as3_str_substr(AS3_NN(const char *, as3_num_str(self->panel_zumi_i)), 1, 0x7fffffff)));
 		_t3 = self->lvl_txt, TextField_set_text(_t3, (_t6 = AS3_CAT("Lvl.", any_to_str((_t4 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t5 = AS3_CAT("m", as3_String(as3_str_substr(AS3_NN(const char *, self->name), 1, 2))), dyn_index_in(NULL, any_obj(_t4), any_str(_t5)))))));
 		if (as3_streq(any_to_str((_t7 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), _t8 = AS3_CAT("m", as3_String(as3_str_substr(AS3_NN(const char *, self->name), 1, 2))), dyn_index_in(NULL, any_obj(_t7), any_str(_t8)))), "MAX")) {
-			_t9 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx35, NULL, any_obj(_t9), "t_max_i", any_num(((+(any_to_num(dyn_get_site(&_dx35, NULL, any_obj(_t9), "t_max_i")))) + 1)));
+			_t9 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)), dyn_set_site(&_dx35, NULL, any_obj(_t9), "t_max_i", any_num(((+(dyn_num_site(&_dx35, NULL, any_obj(_t9), "t_max_i"))) + 1)));
 			dyn_callv_site(&_dx37, NULL, dyn_get_site(&_dx36, NULL, any_obj(self->panel), "p"), "gotoAndStop", 1, (Any[]){any_str("max")});
 			dyn_callv_site(&_dx38, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "score_F", 2, (Any[]){any_num(10), any_str(AS3_CAT("s_", self->name))});
 		}

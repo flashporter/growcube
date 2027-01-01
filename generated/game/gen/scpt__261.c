@@ -182,8 +182,8 @@ Any scpt__261_frame12(scpt__261 *self)
 	Number _t3;
 	Any _t4;
 	AS3_SELF(self);
-	if (any_to_num(self->k) < any_to_num(dyn_get_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"), "length"))) {
-		dyn_callv_site(&_dx8, NULL, (_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class)), _t4 = (_t2 = dyn_get_site(&_dx7, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"), _t3 = (any_to_num(self->k) - 1), dyn_index_in(NULL, _t2, any_num(_t3))), dyn_index_in(NULL, any_obj(_t1), _t4)), "play", 0, NULL);
+	if (any_to_num(self->k) < dyn_length_num(&_dx6, NULL, dyn_get_site(&_dx5, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"))) {
+		dyn_callv_site(&_dx8, NULL, (_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class)), _t4 = (_t2 = dyn_get_site(&_dx7, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"), _t3 = (any_to_num(self->k) - 1), dyn_index_n(NULL, _t2, _t3)), dyn_index_in(NULL, any_obj(_t1), _t4)), "play", 0, NULL);
 		AS3_STORE_WB_ANY(self->k, any_num(((+(any_to_num(self->k))) + 1)));
 		MovieClip_gotoAndStop((MovieClip *)self, any_str("be"), NULL);
 	} else {
@@ -204,8 +204,8 @@ Any scpt__261_frame20(scpt__261 *self)
 	Number _t3;
 	Any _t4;
 	AS3_SELF(self);
-	if (any_to_num(self->k) < any_to_num(dyn_get_site(&_dx12, NULL, dyn_get_site(&_dx11, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"), "length"))) {
-		dyn_callv_site(&_dx14, NULL, (_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class)), _t4 = (_t2 = dyn_get_site(&_dx13, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"), _t3 = (any_to_num(self->k) - 1), dyn_index_in(NULL, _t2, any_num(_t3))), dyn_index_in(NULL, any_obj(_t1), _t4)), "play", 0, NULL);
+	if (any_to_num(self->k) < dyn_length_num(&_dx12, NULL, dyn_get_site(&_dx11, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"))) {
+		dyn_callv_site(&_dx14, NULL, (_t1 = ((MovieClip *)as3_cast((void *)(DisplayObject_get_parent((DisplayObject *)self)), &MovieClip_class)), _t4 = (_t2 = dyn_get_site(&_dx13, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "junban"), _t3 = (any_to_num(self->k) - 1), dyn_index_n(NULL, _t2, _t3)), dyn_index_in(NULL, any_obj(_t1), _t4)), "play", 0, NULL);
 		AS3_STORE_WB_ANY(self->k, any_num(((+(any_to_num(self->k))) + 1)));
 		MovieClip_gotoAndStop((MovieClip *)self, any_str("be"), NULL);
 	} else {

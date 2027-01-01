@@ -155,7 +155,7 @@ Any Timeline_88_frame2(Timeline_88 *self)
 {
 	AS3_SELF(self);
 	if (((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class)) != NULL) {
-		if (any_eq(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "ikikaeri"), any_num(1)) && (any_to_num(dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone")) >= 2)) {
+		if (any_eq(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "ikikaeri"), any_num(1)) && (dyn_num_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "hone") >= 2)) {
 			MovieClip_play((MovieClip *)self);
 		} else {
 			MovieClip_gotoAndPlay((MovieClip *)self, any_str("dame"), NULL);

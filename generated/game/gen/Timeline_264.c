@@ -149,7 +149,7 @@ Any Timeline_264_frame1(Timeline_264 *self)
 Any Timeline_264_frame7(Timeline_264 *self)
 {
 	AS3_SELF(self);
-	if (any_to_num(dyn_get_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "paip")) >= 2) {
+	if (dyn_num_site(&_dx2, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "paip") >= 2) {
 		dyn_callv_site(&_dx7, NULL, dyn_get_site(&_dx6, NULL, dyn_get_site(&_dx5, NULL, dyn_get_site(&_dx4, NULL, dyn_get_site(&_dx3, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "t7"), "paip02"), "ball"), "gotoAndPlay", 1, (Any[]){any_str("on")});
 	} else {
 		dyn_callv_site(&_dx10, NULL, dyn_get_site(&_dx9, NULL, dyn_get_site(&_dx8, NULL, any_obj(((MovieClip *)as3_cast((void *)(DisplayObject_get_root((DisplayObject *)self)), &MovieClip_class))), "all"), "ball_rakka"), "gotoAndPlay", 1, (Any[]){any_str("on")});
