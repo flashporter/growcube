@@ -78,6 +78,7 @@ static const As3GcRef BGMm_37_gcRefs[] = {
 	{(uint16_t)offsetof(BGMm_37, _filterLocBd), 0},
 	{(uint16_t)offsetof(BGMm_37, _cacheBd), 0},
 	{(uint16_t)offsetof(BGMm_37, _ct), 0},
+	{(uint16_t)offsetof(BGMm_37, nativeProjection), 1},
 	{(uint16_t)offsetof(BGMm_37, _hitBox), 0},
 	{(uint16_t)offsetof(BGMm_37, holder), 0},
 	{(uint16_t)offsetof(BGMm_37, focusRect), 1},
@@ -108,7 +109,7 @@ const As3Class BGMm_37_class = {
 	"BGMm_37", &MovieClip_class, (void *(*)(void))BGMm_37_new,
 	.gvt = &BGMm_37_gvt,
 	.gcRefs = BGMm_37_gcRefs,
-	.gcRefCount = 45,
+	.gcRefCount = 46,
 	.qualified = "grow_cube_v2_fla::BGMm_37",
 };
 

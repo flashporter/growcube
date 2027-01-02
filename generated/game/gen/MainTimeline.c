@@ -87,6 +87,7 @@ static const As3GcRef MainTimeline_gcRefs[] = {
 	{(uint16_t)offsetof(MainTimeline, _filterLocBd), 0},
 	{(uint16_t)offsetof(MainTimeline, _cacheBd), 0},
 	{(uint16_t)offsetof(MainTimeline, _ct), 0},
+	{(uint16_t)offsetof(MainTimeline, nativeProjection), 1},
 	{(uint16_t)offsetof(MainTimeline, _hitBox), 0},
 	{(uint16_t)offsetof(MainTimeline, holder), 0},
 	{(uint16_t)offsetof(MainTimeline, focusRect), 1},
@@ -196,7 +197,7 @@ const As3Class MainTimeline_class = {
 	"MainTimeline", &MovieClip_class, (void *(*)(void))MainTimeline_new,
 	.gvt = &MainTimeline_gvt,
 	.gcRefs = MainTimeline_gcRefs,
-	.gcRefCount = 124,
+	.gcRefCount = 125,
 	.qualified = "grow_cube_v2_fla::MainTimeline",
 };
 

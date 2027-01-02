@@ -1,8 +1,9 @@
 as2c report
-classes written: 283
+classes written: 291
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 282
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 293
+  AVM1Movie
   Accessibility
   AccessibilityProperties
   ActivityEvent
@@ -26,7 +27,6 @@ classes not linked (nothing the document classes reach names them; the Flash com
   Collator
   CollatorMode
   ContentElement
-  Context3DBufferUsage
   Context3DClearMask
   Context3DFillMode
   Context3DRenderMode
@@ -102,10 +102,14 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FrameRecord
   FullScreenEvent
   GameInput
+  GameInputControl
+  GameInputEvent
+  GestureEvent
   GraphicElement
   GridFitType
   GroupElement
   HTTPStatusEvent
+  IExternalizable
   IME
   IMEConversionMode
   ISearchableText
@@ -150,6 +154,8 @@ classes not linked (nothing the document classes reach names them; the Flash com
   NetConnection
   NetStatusEvent
   NetStream
+  NetStreamPlayOptions
+  NetStreamPlayTransitions
   NewObjectSample
   NumberFormatter
   NumberParseResult
@@ -157,6 +163,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   Perf
   PixelSnapping
   PngDecoder
+  PressAndTapGestureEvent
   PrintJob
   PrintJobOptions
   PrintJobOrientation
@@ -172,6 +179,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   SecurityError
   SecurityErrorEvent
   SecurityPanel
+  ShaderEvent
   ShaderFilter
   ShaderJob
   ShaderPrecision
@@ -245,6 +253,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_decodeURIComponent
   pkgfn_encodeURIComponent
   pkgfn_enterDebugger
+  pkgfn_escapeMultiByte
   pkgfn_fscommand
   pkgfn_getClassByAlias
   pkgfn_getGetterInvocationCount
@@ -258,6 +267,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_getSetterInvocationCount
   pkgfn_getSize
   pkgfn_isGetterSetter
+  pkgfn_isXMLName
   pkgfn_lf32
   pkgfn_lf64
   pkgfn_li16
@@ -283,6 +293,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   pkgfn_sxi1
   pkgfn_sxi16
   pkgfn_sxi8
+  pkgfn_unescapeMultiByte
   pkgfn_valueAt
   pkgvar__lists
 

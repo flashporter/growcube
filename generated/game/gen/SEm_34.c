@@ -74,6 +74,7 @@ static const As3GcRef SEm_34_gcRefs[] = {
 	{(uint16_t)offsetof(SEm_34, _filterLocBd), 0},
 	{(uint16_t)offsetof(SEm_34, _cacheBd), 0},
 	{(uint16_t)offsetof(SEm_34, _ct), 0},
+	{(uint16_t)offsetof(SEm_34, nativeProjection), 1},
 	{(uint16_t)offsetof(SEm_34, _hitBox), 0},
 	{(uint16_t)offsetof(SEm_34, holder), 0},
 	{(uint16_t)offsetof(SEm_34, focusRect), 1},
@@ -104,7 +105,7 @@ const As3Class SEm_34_class = {
 	"SEm_34", &MovieClip_class, (void *(*)(void))SEm_34_new,
 	.gvt = &SEm_34_gvt,
 	.gcRefs = SEm_34_gcRefs,
-	.gcRefCount = 45,
+	.gcRefCount = 46,
 	.qualified = "grow_cube_v2_fla::SEm_34",
 };
 

@@ -64,6 +64,7 @@ static const As3GcRef LEVELUP_79_gcRefs[] = {
 	{(uint16_t)offsetof(LEVELUP_79, _filterLocBd), 0},
 	{(uint16_t)offsetof(LEVELUP_79, _cacheBd), 0},
 	{(uint16_t)offsetof(LEVELUP_79, _ct), 0},
+	{(uint16_t)offsetof(LEVELUP_79, nativeProjection), 1},
 	{(uint16_t)offsetof(LEVELUP_79, _hitBox), 0},
 	{(uint16_t)offsetof(LEVELUP_79, holder), 0},
 	{(uint16_t)offsetof(LEVELUP_79, focusRect), 1},
@@ -92,7 +93,7 @@ const As3Class LEVELUP_79_class = {
 	"LEVELUP_79", &MovieClip_class, (void *(*)(void))LEVELUP_79_new,
 	.gvt = &LEVELUP_79_gvt,
 	.gcRefs = LEVELUP_79_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 	.qualified = "grow_cube_v2_fla::LEVELUP_79",
 };
 

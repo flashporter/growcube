@@ -67,6 +67,7 @@ static const As3GcRef LEVEL_UP_gcRefs[] = {
 	{(uint16_t)offsetof(LEVEL_UP, _filterLocBd), 0},
 	{(uint16_t)offsetof(LEVEL_UP, _cacheBd), 0},
 	{(uint16_t)offsetof(LEVEL_UP, _ct), 0},
+	{(uint16_t)offsetof(LEVEL_UP, nativeProjection), 1},
 	{(uint16_t)offsetof(LEVEL_UP, _hitBox), 0},
 	{(uint16_t)offsetof(LEVEL_UP, holder), 0},
 	{(uint16_t)offsetof(LEVEL_UP, focusRect), 1},
@@ -95,7 +96,7 @@ const As3Class LEVEL_UP_class = {
 	"LEVEL_UP", &MovieClip_class, (void *(*)(void))LEVEL_UP_new,
 	.gvt = &LEVEL_UP_gvt,
 	.gcRefs = LEVEL_UP_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 };
 
 LEVEL_UP *LEVEL_UP_new(void)

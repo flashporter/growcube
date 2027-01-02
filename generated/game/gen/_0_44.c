@@ -64,6 +64,7 @@ static const As3GcRef _0_44_gcRefs[] = {
 	{(uint16_t)offsetof(_0_44, _filterLocBd), 0},
 	{(uint16_t)offsetof(_0_44, _cacheBd), 0},
 	{(uint16_t)offsetof(_0_44, _ct), 0},
+	{(uint16_t)offsetof(_0_44, nativeProjection), 1},
 	{(uint16_t)offsetof(_0_44, _hitBox), 0},
 	{(uint16_t)offsetof(_0_44, holder), 0},
 	{(uint16_t)offsetof(_0_44, focusRect), 1},
@@ -93,7 +94,7 @@ const As3Class _0_44_class = {
 	"_0_44", &MovieClip_class, (void *(*)(void))_0_44_new,
 	.gvt = &_0_44_gvt,
 	.gcRefs = _0_44_gcRefs,
-	.gcRefCount = 44,
+	.gcRefCount = 45,
 	.qualified = "grow_cube_v2_fla::_0_44",
 };
 

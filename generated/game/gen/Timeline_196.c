@@ -67,6 +67,7 @@ static const As3GcRef Timeline_196_gcRefs[] = {
 	{(uint16_t)offsetof(Timeline_196, _filterLocBd), 0},
 	{(uint16_t)offsetof(Timeline_196, _cacheBd), 0},
 	{(uint16_t)offsetof(Timeline_196, _ct), 0},
+	{(uint16_t)offsetof(Timeline_196, nativeProjection), 1},
 	{(uint16_t)offsetof(Timeline_196, _hitBox), 0},
 	{(uint16_t)offsetof(Timeline_196, holder), 0},
 	{(uint16_t)offsetof(Timeline_196, focusRect), 1},
@@ -96,7 +97,7 @@ const As3Class Timeline_196_class = {
 	"Timeline_196", &MovieClip_class, (void *(*)(void))Timeline_196_new,
 	.gvt = &Timeline_196_gvt,
 	.gcRefs = Timeline_196_gcRefs,
-	.gcRefCount = 44,
+	.gcRefCount = 45,
 	.qualified = "grow_cube_v2_fla::Timeline_196",
 };
 

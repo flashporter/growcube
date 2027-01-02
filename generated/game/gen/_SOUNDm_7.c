@@ -64,6 +64,7 @@ static const As3GcRef _SOUNDm_7_gcRefs[] = {
 	{(uint16_t)offsetof(_SOUNDm_7, _filterLocBd), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, _cacheBd), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, _ct), 0},
+	{(uint16_t)offsetof(_SOUNDm_7, nativeProjection), 1},
 	{(uint16_t)offsetof(_SOUNDm_7, _hitBox), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, holder), 0},
 	{(uint16_t)offsetof(_SOUNDm_7, focusRect), 1},
@@ -92,7 +93,7 @@ const As3Class _SOUNDm_7_class = {
 	"_SOUNDm_7", &MovieClip_class, (void *(*)(void))_SOUNDm_7_new,
 	.gvt = &_SOUNDm_7_gvt,
 	.gcRefs = _SOUNDm_7_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 	.qualified = "grow_cube_v2_fla::_SOUNDm_7",
 };
 

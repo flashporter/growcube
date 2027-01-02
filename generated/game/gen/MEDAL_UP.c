@@ -66,6 +66,7 @@ static const As3GcRef MEDAL_UP_gcRefs[] = {
 	{(uint16_t)offsetof(MEDAL_UP, _filterLocBd), 0},
 	{(uint16_t)offsetof(MEDAL_UP, _cacheBd), 0},
 	{(uint16_t)offsetof(MEDAL_UP, _ct), 0},
+	{(uint16_t)offsetof(MEDAL_UP, nativeProjection), 1},
 	{(uint16_t)offsetof(MEDAL_UP, _hitBox), 0},
 	{(uint16_t)offsetof(MEDAL_UP, holder), 0},
 	{(uint16_t)offsetof(MEDAL_UP, focusRect), 1},
@@ -95,7 +96,7 @@ const As3Class MEDAL_UP_class = {
 	"MEDAL_UP", &MovieClip_class, (void *(*)(void))MEDAL_UP_new,
 	.gvt = &MEDAL_UP_gvt,
 	.gcRefs = MEDAL_UP_gcRefs,
-	.gcRefCount = 44,
+	.gcRefCount = 45,
 };
 
 MEDAL_UP *MEDAL_UP_new(void)

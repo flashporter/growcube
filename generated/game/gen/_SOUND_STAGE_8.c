@@ -64,6 +64,7 @@ static const As3GcRef _SOUND_STAGE_8_gcRefs[] = {
 	{(uint16_t)offsetof(_SOUND_STAGE_8, _filterLocBd), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, _cacheBd), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, _ct), 0},
+	{(uint16_t)offsetof(_SOUND_STAGE_8, nativeProjection), 1},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, _hitBox), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, holder), 0},
 	{(uint16_t)offsetof(_SOUND_STAGE_8, focusRect), 1},
@@ -92,7 +93,7 @@ const As3Class _SOUND_STAGE_8_class = {
 	"_SOUND_STAGE_8", &MovieClip_class, (void *(*)(void))_SOUND_STAGE_8_new,
 	.gvt = &_SOUND_STAGE_8_gvt,
 	.gcRefs = _SOUND_STAGE_8_gcRefs,
-	.gcRefCount = 43,
+	.gcRefCount = 44,
 	.qualified = "grow_cube_v2_fla::_SOUND_STAGE_8",
 };
 

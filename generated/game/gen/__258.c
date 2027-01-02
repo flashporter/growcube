@@ -69,6 +69,7 @@ static const As3GcRef __258_gcRefs[] = {
 	{(uint16_t)offsetof(__258, _filterLocBd), 0},
 	{(uint16_t)offsetof(__258, _cacheBd), 0},
 	{(uint16_t)offsetof(__258, _ct), 0},
+	{(uint16_t)offsetof(__258, nativeProjection), 1},
 	{(uint16_t)offsetof(__258, _hitBox), 0},
 	{(uint16_t)offsetof(__258, holder), 0},
 	{(uint16_t)offsetof(__258, focusRect), 1},
@@ -101,7 +102,7 @@ const As3Class __258_class = {
 	"__258", &MovieClip_class, (void *(*)(void))__258_new,
 	.gvt = &__258_gvt,
 	.gcRefs = __258_gcRefs,
-	.gcRefCount = 47,
+	.gcRefCount = 48,
 	.qualified = "grow_cube_v2_fla::__258",
 };
 

@@ -64,6 +64,7 @@ static const As3GcRef Timeline_220_gcRefs[] = {
 	{(uint16_t)offsetof(Timeline_220, _filterLocBd), 0},
 	{(uint16_t)offsetof(Timeline_220, _cacheBd), 0},
 	{(uint16_t)offsetof(Timeline_220, _ct), 0},
+	{(uint16_t)offsetof(Timeline_220, nativeProjection), 1},
 	{(uint16_t)offsetof(Timeline_220, _hitBox), 0},
 	{(uint16_t)offsetof(Timeline_220, holder), 0},
 	{(uint16_t)offsetof(Timeline_220, focusRect), 1},
@@ -93,7 +94,7 @@ const As3Class Timeline_220_class = {
 	"Timeline_220", &MovieClip_class, (void *(*)(void))Timeline_220_new,
 	.gvt = &Timeline_220_gvt,
 	.gcRefs = Timeline_220_gcRefs,
-	.gcRefCount = 44,
+	.gcRefCount = 45,
 	.qualified = "grow_cube_v2_fla::Timeline_220",
 };
 

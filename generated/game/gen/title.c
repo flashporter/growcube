@@ -20,7 +20,7 @@ static const As3GcRef title_gcRefs[] = {
 	{(uint16_t)offsetof(title, _dispatchTarget), 1},
 	{(uint16_t)offsetof(title, _pcm), 0},
 	{(uint16_t)offsetof(title, url), 0},
-	{(uint16_t)offsetof(title, id3), 1},
+	{(uint16_t)offsetof(title, id3), 0},
 };
 const As3Class title_class = {
 	"title", &Sound_class, (void *(*)(void))title_new,
